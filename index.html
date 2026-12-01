@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="柔的个人作品集 — 数字艺术、交互体验与创意开发。">
+  <title>柔 — Digital Artist & Creative Developer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="is-loading">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="preloader" id="preloader">
+    <div class="preloader-content">
+      <span class="preloader-kicker">INITIALIZING / PERSONAL ARCHIVE</span>
+      <a class="preloader-button" href="#home" aria-label="进入作品集">
+        <svg class="progress-ring" viewBox="0 0 128 128" aria-hidden="true">
+          <defs><linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eec17b"></stop><stop offset="1" stop-color="#c995d5"></stop></linearGradient></defs>
+          <circle class="ring-track" cx="64" cy="64" r="60"></circle>
+          <circle class="ring-fg" cx="64" cy="64" r="60"></circle>
+        </svg>
+        <span class="preloader-button-text">DISCOVER <i>↗</i></span>
+        <span class="preloader-percent">00</span>
+      </a>
+      <span class="preloader-note">A SMALL WORLD, MADE BY HAND<br>CLICK TO STEP INSIDE</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="柔，返回首页">
+      <span class="brand-mark">柔<span>®</span></span>
+      <span class="brand-caption">INDEPENDENT<br>CREATIVE STUDIO</span>
+    </a>
+    <div class="header-meta"><span class="status-dot"></span> AVAILABLE FOR SELECT PROJECTS</div>
+    <div class="header-controls">
+      <button class="sound-toggle" type="button" aria-label="开启声音" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">SOUND <b>OFF</b></span>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-label">MENU</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu-overlay" id="site-menu" aria-label="主导航" aria-hidden="true">
+    <div class="menu-top"><span>INDEX / 2025—26</span><button class="menu-close" type="button" aria-label="关闭菜单">CLOSE <span>×</span></button></div>
+    <div class="menu-body">
+      <div class="menu-links">
+        <a class="menu-link" href="#home" data-preview="home"><span class="menu-number"><i>01</i></span><span>首页</span><span class="menu-link-en">HOME</span></a>
+        <a class="menu-link" href="#collections" data-preview="work"><span class="menu-number"><i>02</i></span><span>作品集</span><span class="menu-link-en">SELECTED WORK</span></a>
+        <a class="menu-link" href="#mission" data-preview="about"><span class="menu-number"><i>03</i></span><span>关于我</span><span class="menu-link-en">ABOUT</span></a>
+        <a class="menu-link" href="#contact" data-preview="contact"><span class="menu-number"><i>04</i></span><span>联系</span><span class="menu-link-en">CONTACT</span></a>
+      </div>
+      <div class="menu-preview" data-preview="home" aria-hidden="true">
+        <div class="preview-orb preview-orb-one"></div><div class="preview-orb preview-orb-two"></div>
+        <span id="menu-preview-caption">AN OPEN SPACE<br>FOR NEW IDEAS</span>
+      </div>
+    </div>
+    <div class="menu-bottom"><span>SHANGHAI / CHINA</span><span>DESIGNING THE UNSEEN — 2025</span></div>
+  </nav>
+
+  <main>
+    <section class="hero section-dark" id="home" data-section="HOME">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <canvas class="hero-ripple-canvas" id="hero-ripple" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="eyebrow"><span>PORTFOLIO — 2025/26</span><span>DESIGN × TECHNOLOGY</span></p>
+        <h1 data-scroll-reveal>MAKE<br><span class="hero-outline">ROOM</span><span class="hero-period">.</span><br>FOR <em>WONDER</em></h1>
+        <div class="hero-bottom">
+          <p data-scroll-reveal>你好，我是柔。<br>在设计、代码与想象之间，创造值得停留的数字体验。</p>
+          <a class="round-link" href="#collections" aria-label="查看精选作品"><span>SCROLL<br>TO EXPLORE</span><i>↓</i></a>
+          <span class="hero-index">G_001<br>INTERACTIVE PORTFOLIO</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-sphere"><div class="sphere-highlight"></div><div class="sphere-line"></div></div>
+        <div class="hero-cross cross-one">+</div><div class="hero-cross cross-two">+</div>
+        <span class="art-label art-label-top">FIG. 01 — LIMINAL OBJECT</span>
+        <span class="art-label art-label-bottom">36°04' / 120°22'</span>
+      </div>
+      <div class="hero-side-note">A PERSONAL ARCHIVE OF<br>THOUGHTS & EXPERIMENTS</div>
+      <div class="section-indicator"><span class="indicator-line"></span><span id="section-indicator">HOME</span><span>00 — 06</span></div>
+    </section>
+
+    <section class="collections section-light" id="collections" data-section="SELECTED WORK" data-theme="orange">
+      <div class="section-heading">
+        <p class="eyebrow"><span>01 / COLLECTIONS</span><span>SELECTED WORK — 2023/26</span></p>
+        <div class="heading-row"><h2 data-scroll-reveal>柔 <span class="heading-light">// COLLECTIONS</span><sup>04</sup></h2><p data-scroll-reveal>一些关于感知、材料<br>与数字边界的实验。</p></div>
+      </div>
+      <div class="collections-layout">
+        <aside class="collection-side-notes" aria-label="项目说明">
+          <span class="side-note-cross">+++</span>
+          <p>DESIGN<br>MEETS<br>THE UNSEEN</p>
+          <span class="side-note-code">&lt; BODY {<br><br>SERIES: 01<br>ENERGY: CURIOUS<br>STYLE: PLAYFUL<br>CODE: CREATIVE<br><br>+++<br>MAKE ROOM<br>FOR WONDER<br>}</span>
+          <span class="side-note-axis">X 018° / Y 042°</span>
+        </aside>
+        <div class="collection-detail">
+          <div class="detail-top"><span class="eyebrow">FEATURED PROJECT <i id="project-tag">— 01</i></span><span class="detail-cross">⊹</span></div>
+          <div class="showcase" id="showcase">
+            <div class="showcase-orbit"></div><div class="showcase-orbit showcase-orbit-two"></div>
+            <svg class="showcase-art" viewBox="0 0 440 440" role="img" aria-label="Oraniths 项目抽象视觉">
+              <defs>
+                <linearGradient id="flower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8c5a1"/><stop offset=".48" stop-color="#e77e67"/><stop offset="1" stop-color="#7c354b"/></linearGradient>
+                <radialGradient id="core"><stop stop-color="#fff1d2"/><stop offset=".45" stop-color="#f5ac68"/><stop offset="1" stop-color="#bd4861"/></radialGradient>
+              </defs>
+              <g class="showcase-petals" fill="url(#flower)">
+                <ellipse cx="220" cy="118" rx="38" ry="97"/><ellipse cx="220" cy="118" rx="38" ry="97" transform="rotate(45 220 220)"/><ellipse cx="220" cy="118" rx="38" ry="97" transform="rotate(90 220 220)"/><ellipse cx="220" cy="118" rx="38" ry="97" transform="rotate(135 220 220)"/>
+              </g>
+              <circle cx="220" cy="220" r="58" fill="url(#core)"/><circle cx="220" cy="220" r="22" fill="#171212"/><circle cx="213" cy="212" r="7" fill="#fff3db" opacity=".8"/>
+              <path d="M88 302c56-30 83-15 132 0s83 30 132 0" fill="none" stroke="#f8d4b8" stroke-opacity=".55" stroke-width="1"/>
+            </svg>
+            <span class="showcase-coordinate">O—01<br>BOTANICAL STUDY</span>
+            <span class="showcase-caption">FIG. 01 <i>— A STUDY IN BLOOM</i></span>
+          </div>
+          <div class="detail-copy">
+            <div><h3 id="project-title">ORANITHS</h3><span class="detail-subtitle" id="project-subtitle">A DIGITAL GARDEN / 2025</span></div>
+            <p id="project-description">一个会呼吸的虚拟植物档案。以生成式形态探索自然与技术的共生，让每一次浏览都像一次温柔的发现。</p>
+          </div>
+          <a class="text-link" id="project-link" href="#contact"><span>LET'S TALK ABOUT THIS</span><i>↗</i></a>
+        </div>
+        <div class="collection-cards" aria-label="选择作品">
+          <button class="collection-card active" type="button" data-project="0" aria-label="选择作品 01 Oraniths" aria-pressed="true">
+            <span class="card-number">01<span> / 04</span></span>
+            <span class="card-art card-art-one"><i></i><b></b><em></em><small>O</small></span>
+            <span class="card-caption"><b>ORANITHS</b><span>VIRTUAL BOTANICAL / 2025</span></span>
+            <span class="card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button class="collection-card" type="button" data-project="1" aria-label="选择作品 02 Anturax" aria-pressed="false">
+            <span class="card-number">02<span> / 04</span></span>
+            <span class="card-art card-art-two"><i></i><b></b><em></em><small>A</small></span>
+            <span class="card-caption"><b>ANTURAX</b><span>SPATIAL IDENTITY / 2024</span></span>
+            <span class="card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div class="collection-card card-coming" aria-disabled="true">
+            <span class="card-number">03</span>
+            <span class="coming-art"><span>COMING<br>SOON</span><b>+</b></span>
+            <span class="card-caption"><b>NEW WORLD</b><span>COMING SOON</span></span>
+          </div>
+          <div class="collection-card card-coming card-coming-last" aria-disabled="true">
+            <span class="card-number">04</span>
+            <span class="coming-art"><span>COMING<br>SOON</span><b>+</b></span>
+            <span class="card-caption"><b>IN THE MAKING</b><span>COMING SOON</span></span>
+          </div>
+        </div>
+        <h2 class="collection-display-title" aria-live="polite" data-scroll-reveal><span id="collection-display-name">ORANITHS</span><span class="collection-display-meta" id="collection-display-meta">G_001 · BOTANICAL FORM</span></h2>
+      </div>
+      <div class="section-footnote"><span>+++ A COLLECTION OF CURIOSITIES +++</span><span>DRAG NOTHING. JUST SCROLL.</span></div>
+    </section>
+
+    <section class="mission section-dark" id="mission" data-section="A LITTLE ABOUT ME">
+      <div class="mission-top"><p class="eyebrow"><span>02 / A LITTLE ABOUT ME</span><span>DESIGNER — DEVELOPER — DAYDREAMER</span></p></div>
+      <div class="mission-layout">
+        <div class="mission-visual">
+          <div class="mission-visual-grid"></div>
+          <div class="mission-object" id="mission-object"><div class="mission-object-core"></div><div class="mission-object-ring"></div><span class="mission-object-cross">+</span></div>
+          <span class="mission-coordinate">L_001 : FORM / MATTER</span>
+          <span class="mission-number" id="mission-number">001</span>
+          <span class="mission-spline-label">A STUDY OF<br>SOFT SYSTEMS</span>
+        </div>
+        <div class="mission-content">
+          <div class="mission-intro"><span class="eyebrow">MY PRACTICE</span><h2 data-scroll-reveal>CURIOUS<br>BY <em>NATURE.</em></h2></div>
+          <div class="mission-frames">
+            <article class="mission-frame active" data-frame="0">
+              <span class="frame-index">001 / OBSERVE</span>
+              <h3 data-scroll-reveal>从好奇开始<span>。</span></h3>
+              <p data-scroll-reveal>我喜欢追问熟悉事物背后的陌生一面。一个问题、一束光，或一种尚未命名的情绪，都可能成为创作的起点。</p>
+            </article>
+            <article class="mission-frame" data-frame="1">
+              <span class="frame-index">002 / IMAGINE</span>
+              <h3 data-scroll-reveal>让想象有形<span>。</span></h3>
+              <p data-scroll-reveal>我在视觉设计与创意技术之间工作，把抽象概念转译为可感知、可探索、也值得被记住的体验。</p>
+            </article>
+            <article class="mission-frame" data-frame="2">
+              <span class="frame-index">003 / CONNECT</span>
+              <h3 data-scroll-reveal>为连接留白<span>。</span></h3>
+              <p data-scroll-reveal>好的数字体验不是更多，而是恰到好处。期待与愿意一起探索未知的人，创造一点新的可能。</p>
+            </article>
+          </div>
+          <div class="mission-progress"><span class="mission-progress-bar"><i id="mission-progress-fill"></i></span><span id="mission-progress-label">01 / 03</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="past-drop section-dark" id="past-drop" data-section="FIELD NOTES">
+      <div class="past-heading"><p class="eyebrow"><span>03 / FIELD NOTES</span><span>FRAGMENTS FROM THE PROCESS</span></p><h2 data-scroll-reveal>PAST—<em>DROP</em><span> VOL. 01</span></h2><p data-scroll-reveal>灵感碎片，生长中的形状，以及一些路过的风景。</p></div>
+      <div class="drop-viewport"><div class="drop-track" id="drop-track">
+        <article class="drop-item drop-one"><div class="drop-image"><span class="drop-flower">✳</span><span class="drop-stamp">STUDY<br>NO. 01</span></div><p><b>SOFT MATTER</b><span>01 — FORM STUDY</span></p></article>
+        <article class="drop-item drop-two"><div class="drop-image"><span class="drop-shape">◒</span><span class="drop-stamp">FIELD<br>NOTE 02</span></div><p><b>AFTER IMAGE</b><span>02 — LIGHT TEST</span></p></article>
+        <article class="drop-item drop-three"><div class="drop-image"><span class="drop-shape">◎</span><span class="drop-stamp">OBJECT<br>NO. 03</span></div><p><b>QUIET ORBIT</b><span>03 — SPATIAL SKETCH</span></p></article>
+        <article class="drop-item drop-four"><div class="drop-image"><span class="drop-flower">✺</span><span class="drop-stamp">COLOR<br>STUDY 04</span></div><p><b>WARM STATIC</b><span>04 — COLOR FIELD</span></p></article>
+        <article class="drop-item drop-five"><div class="drop-image"><span class="drop-shape">◉</span><span class="drop-stamp">SIGNAL<br>NO. 05</span></div><p><b>NEW SIGNAL</b><span>05 — DIGITAL BLOOM</span></p></article>
+        <article class="drop-item drop-six"><div class="drop-image"><span class="drop-shape">⌘</span><span class="drop-stamp">ARCHIVE<br>06 / 25</span></div><p><b>OPEN ARCHIVE</b><span>06 — COLLECTED THINGS</span></p></article>
+      </div></div>
+      <div class="drop-footer"><span>SCROLL TO MOVE THROUGH THE ARCHIVE <i>↓</i></span><span>06 / 06 — STILL IN PROGRESS</span></div>
+    </section>
+
+    <section class="gallery section-light" id="gallery" data-section="VISUAL INDEX">
+      <div class="gallery-top"><p class="eyebrow"><span>04 / VISUAL INDEX</span><span>AN INCOMPLETE ARCHIVE</span></p>
+        <button class="gallery-switch" type="button" aria-label="切换图库视图" aria-pressed="false"><span class="switch-icon">◫</span><span class="switch-copy"><b>CHANGE</b><i>THE VIEW</i></span><span class="switch-knob"><i></i></span></button>
+      </div>
+      <div class="gallery-heading"><h2 data-scroll-reveal>NOTES FROM<br><em>ANOTHER</em> WORLD<span>+</span></h2><p data-scroll-reveal>Ideas are everywhere.<br>Some just need a different light.</p></div>
+      <div class="gallery-grid">
+        <figure class="gallery-tile tile-large"><div class="tile-art tile-art-one"><span>≈</span><i></i></div><figcaption><span>01 / TIDAL MEMORY</span><span>OBJECT STUDY</span></figcaption></figure>
+        <figure class="gallery-tile tile-tall"><div class="tile-art tile-art-two"><span>◌</span><i></i></div><figcaption><span>02 / SOFT SIGNAL</span><span>LIGHT EXPERIMENT</span></figcaption></figure>
+        <figure class="gallery-tile"><div class="tile-art tile-art-three"><span>✳</span><i></i></div><figcaption><span>03 / WILD FORM</span><span>GENERATIVE STUDY</span></figcaption></figure>
+        <figure class="gallery-tile tile-wide"><div class="tile-art tile-art-four"><span>◎</span><i></i></div><figcaption><span>04 / BETWEEN WORLDS</span><span>SPATIAL NOTES</span></figcaption></figure>
+      </div>
+      <div class="gallery-footer"><span>G_002 — VISUAL EXPERIMENTS</span><span>MORE SOON, ALWAYS</span></div>
+    </section>
+
+    <section class="contact section-dark" id="contact" data-section="THE FUTURE">
+      <div class="bottom-header"><span>ROU // BOTTOM</span><a href="#home">BACK TO TOP ↑</a></div>
+      <h2 class="future-title" data-scroll-reveal>INTO THE FUTURE</h2>
+      <div class="future-stage">
+        <p class="future-side-note future-side-left">C://SYSTEM_FILES<br>...PROTOCOL_BL/S<br>/////....2045<br>&lt;ACCESS GRANTED&gt;</p>
+        <div class="future-wave-frame"><canvas id="future-wave" aria-label="随鼠标移动起伏的声波线条"></canvas></div>
+        <p class="future-side-note future-side-right">D://DATA_CORE<br>ROU<br>/////....2045<br>&lt;FILE DECRYPTED&gt;</p>
+      </div>
+      <div class="future-credits">
+        <p>SITE BY:<br>柔 / INDEPENDENT STUDIO</p>
+        <p>PROJECT:<br>PERSONAL ARCHIVE</p>
+        <button class="contact-button" type="button" data-open-modal><span>SUBMIT IDEA</span><i>›››</i></button>
+        <p>LEGAL:<br>© 2025—2026</p>
+        <p class="future-awards">AWARDS<br>MADE WITH CURIOSITY</p>
+      </div>
+      <footer class="site-footer">
+        <a class="footer-brand" href="#home">柔<span>®</span></a><span class="footer-note">DESIGNED WITH CURIOSITY<br>BUILT WITH CARE — 2025/26</span>
+        <div class="footer-links"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="https://www.are.na/" target="_blank" rel="noreferrer">ARE.NA ↗</a><a href="https://www.awwwards.com/" target="_blank" rel="noreferrer">AWWWARDS ↗</a></div>
+        <span class="footer-note">THE END IS ANOTHER BEGINNING</span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal" id="contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="关闭联系表单" data-close-modal>×</button>
+      <p class="eyebrow">A NOTE TO THE STUDIO / 01</p>
+      <h2 id="modal-title">SEND A<br><em>SIGNAL.</em></h2>
+      <p class="modal-intro">告诉我你正在想什么。<br>我会尽快回复这份来自你的信号。</p>
+      <form class="contact-form">
+        <label><span>YOUR NAME</span><input name="name" type="text" placeholder=" " autocomplete="name" required></label>
+        <label><span>EMAIL ADDRESS</span><input name="email" type="email" placeholder=" " autocomplete="email" required></label>
+        <label><span>WHAT'S ON YOUR MIND?</span><textarea name="message" rows="2" placeholder=" " required></textarea></label>
+        <button class="form-submit" type="submit"><span>PREPARE MESSAGE</span><i>↗</i></button>
+        <p class="form-status" role="status">前端作品集示例：表单已校验。接入邮件服务后即可实际收件。</p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
