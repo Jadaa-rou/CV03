@@ -1,55 +1,57 @@
 const projects = [
   {
-    title: "ORANITHS",
-    subtitle: "A DIGITAL GARDEN / 2025",
-    description: "一个会呼吸的虚拟植物档案。以生成式形态探索自然与技术的共生，让每一次浏览都像一次温柔的发现。",
+    title: "契 COVENANTER",
+    subtitle: "PROCESSING × AFTER EFFECTS",
+    description: "以颗粒影像、书写字形与深红色画面构成的实验作品，探索「契」的视觉张力与时间质感。",
     tag: "— 01",
-    theme: "orange",
-    coordinate: "O—01\nBOTANICAL STUDY",
-    figure: "FIG. 01 — A STUDY IN BLOOM",
-    displayMeta: "G_001 · BOTANICAL FORM"
+    theme: "covenanter",
+    video: "assets/videos/project-01.mp4",
+    poster: "assets/projects/project-01.jpg",
+    coordinate: "C—01\nCOVENANTER",
+    figure: "FIG. 01 — COVENANTER",
+    displayMeta: "G_001 · PROCESSING × AE",
+    palette: { surface: "#e6a49d", accent: "#6d3530", card: "#d9918a" }
   },
   {
-    title: "ANTURAX",
-    subtitle: "SPATIAL IDENTITY / 2024",
-    description: "为一座想象中的未来博物馆构建空间身份。流动的形态、柔和的光线，以及在数字空间里重新定义的方向感。",
+    title: "SELF AMUSEMENT PARK",
+    subtitle: "TOUCHDESIGNER × PREMIERE",
+    description: "以镜面、灰度景观与暖色道具构成的实验影像，在现实场景与个人观看之间搭建一座游乐场。",
     tag: "— 02",
-    theme: "purple",
-    coordinate: "A—02\nSPATIAL IDENTITY",
-    figure: "FIG. 02 — A STUDY IN SPACE",
-    displayMeta: "G_002 · SPATIAL STUDY"
+    theme: "amusement",
+    video: "assets/videos/project-02.mp4",
+    poster: "assets/projects/project-02.jpg",
+    coordinate: "S—02\nSELF AMUSEMENT",
+    figure: "FIG. 02 — SELF AMUSEMENT PARK",
+    displayMeta: "G_002 · EXPERIMENTAL FILM",
+    palette: { surface: "#ddba64", accent: "#5d4418", card: "#c5a048" }
+  },
+  {
+    title: "BOUNDLESS CRADLE / WEB",
+    subtitle: "BOUNDLESS CRADLE / WEB EXPERIENCE",
+    description: "《无界摇篮》的网页体验演示，以轻雾般的界面、细线结构与冷青色调呈现作品的数字空间。",
+    tag: "— 03",
+    theme: "cradle-web",
+    video: "assets/videos/project-03.mp4",
+    poster: "assets/projects/project-03.jpg",
+    coordinate: "B—03\nWEB EXPERIENCE",
+    figure: "FIG. 03 — BOUNDLESS CRADLE / WEB",
+    displayMeta: "G_003 · WEB EXPERIENCE",
+    palette: { surface: "#82c4bd", accent: "#215653", card: "#5eaca5" }
+  },
+  {
+    title: "BOUNDLESS CRADLE / INSTALLATION",
+    subtitle: "BOUNDLESS CRADLE / INSTALLATION FILM",
+    description: "《无界摇篮》空间影像，以红色管状结构环绕身体，营造包裹、漂浮而带有亲密感的装置空间。",
+    tag: "— 04",
+    theme: "cradle-installation",
+    video: "assets/videos/project-04.mp4",
+    poster: "assets/projects/project-04.jpg",
+    coordinate: "B—04\nINSTALLATION FILM",
+    figure: "FIG. 04 — BOUNDLESS CRADLE",
+    displayMeta: "G_004 · INSTALLATION FILM",
+    palette: { surface: "#dc91a8", accent: "#6c2e41", card: "#c6748c" }
   }
 ];
-
-const preloader = document.querySelector("#preloader");
-const preloaderButton = document.querySelector(".preloader-button");
-const preloaderPercent = document.querySelector(".preloader-percent");
-let hasStarted = false;
-
-preloaderButton.addEventListener("click", (event) => {
-  event.preventDefault();
-  if (hasStarted) return;
-  hasStarted = true;
-  preloader.classList.add("is-loading");
-  const start = performance.now();
-  const duration = 1600;
-
-  function updateProgress(now) {
-    const progress = Math.min((now - start) / duration, 1);
-    preloaderPercent.textContent = String(Math.round(progress * 100)).padStart(2, "0");
-    if (progress < 1) {
-      requestAnimationFrame(updateProgress);
-      return;
-    }
-    preloader.classList.add("is-hidden");
-    window.setTimeout(() => {
-      document.body.classList.remove("is-loading");
-      setupScrollReveals();
-    }, 800);
-  }
-
-  requestAnimationFrame(updateProgress);
-});
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealObserver = "IntersectionObserver" in window
@@ -113,6 +115,8 @@ function setupScrollReveals() {
   const activeMissionFrame = document.querySelector(".mission-frame.active");
   if (activeMissionFrame) revealMissionFrame(activeMissionFrame);
 }
+
+window.addEventListener("portfolio:preloader-complete", setupScrollReveals, { once: true });
 
 const menu = document.querySelector("#site-menu");
 const menuToggle = document.querySelector(".menu-toggle");
@@ -220,52 +224,6 @@ function scrambleText(element, text) {
   scrambleTimers.set(element, interval);
 }
 
-const cards = document.querySelectorAll(".collection-card[data-project]");
-const showcase = document.querySelector("#showcase");
-const showcaseArt = document.querySelector(".showcase-art");
-const collectionsSection = document.querySelector("#collections");
-let activeProject = 0;
-let projectTransition = 0;
-
-function selectProject(index) {
-  if (index === activeProject) return;
-  activeProject = index;
-  const transition = ++projectTransition;
-  const project = projects[index];
-  cards.forEach((card, cardIndex) => {
-    const active = cardIndex === index;
-    card.classList.toggle("active", active);
-    card.setAttribute("aria-pressed", String(active));
-  });
-
-  showcaseArt.classList.add("is-out");
-  window.setTimeout(() => {
-    if (transition !== projectTransition) return;
-    document.querySelector("#project-title").textContent = project.title;
-    scrambleText(document.querySelector("#project-title"), project.title);
-    document.querySelector("#project-subtitle").textContent = project.subtitle;
-    document.querySelector("#project-description").textContent = project.description;
-    document.querySelector("#project-tag").textContent = project.tag;
-    document.querySelector(".showcase-coordinate").textContent = project.coordinate;
-    collectionsSection.dataset.theme = project.theme;
-    updateSectionTransitions();
-    scrambleText(document.querySelector("#collection-display-name"), project.title);
-    document.querySelector("#collection-display-meta").textContent = project.displayMeta;
-    const [figureNumber, figureTitle] = project.figure.split(" — ");
-    const figureCaption = document.querySelector(".showcase-caption");
-    figureCaption.firstChild.textContent = `${figureNumber} `;
-    figureCaption.querySelector("i").textContent = `— ${figureTitle}`;
-    showcase.dataset.theme = project.theme;
-    showcaseArt.classList.toggle("is-purple", project.theme === "purple");
-    showcaseArt.setAttribute("aria-label", `${project.title} 项目抽象视觉`);
-    showcaseArt.classList.remove("is-out");
-  }, 360);
-}
-
-cards.forEach((card) => {
-  card.addEventListener("click", () => selectProject(Number(card.dataset.project)));
-});
-
 const missionFrames = [...document.querySelectorAll(".mission-frame")];
 const missionVisual = document.querySelector(".mission-visual");
 const missionNumber = document.querySelector("#mission-number");
@@ -288,17 +246,10 @@ function setMissionFrame(index) {
   missionLabel.textContent = `${String(index + 1).padStart(2, "0")} / 03`;
 }
 
-const gallery = document.querySelector(".gallery");
-const gallerySwitch = document.querySelector(".gallery-switch");
-gallerySwitch.addEventListener("click", () => {
-  const active = gallery.classList.toggle("gallery-alt");
-  gallerySwitch.setAttribute("aria-pressed", String(active));
-  gallerySwitch.setAttribute("aria-label", active ? "切换为拼贴图库" : "切换为圆形图库");
-  gallerySwitch.querySelector(".switch-icon").textContent = active ? "▦" : "◫";
-});
-
 const dropTrack = document.querySelector("#drop-track");
 const sections = [...document.querySelectorAll("[data-section]")];
+const projectSections = sections.filter((section) => projects.some((project) => project.theme === section.dataset.theme));
+const projectSectionSet = new Set(projectSections);
 const indicator = document.querySelector("#section-indicator");
 let currentSection = "";
 let scrollScheduled = false;
@@ -315,11 +266,31 @@ function mixColors(from, to, progress) {
 }
 
 function sectionBaseColor(section) {
-  if (section.id === "collections") return section.dataset.theme === "purple" ? "#d8d2ed" : "#f0d0bd";
-  if (section.id === "mission") return "#0b0b0c";
-  if (section.id === "past-drop") return "#151416";
-  if (section.id === "gallery") return "#efebe5";
-  return "#090909";
+  const project = projects.find((item) => item.theme === section.dataset.theme);
+  if (project) return project.palette.surface;
+  if (section.id === "mission") return "#2a211f";
+  if (section.id === "past-drop") return "#352a28";
+  return "#352a28";
+}
+
+function projectSurfaceAtReadingPosition() {
+  const readingPosition = window.scrollY + window.innerHeight / 2;
+  const chapters = projectSections.map((section) => ({
+    center: window.scrollY + section.getBoundingClientRect().top + section.offsetHeight / 2,
+    color: sectionBaseColor(section)
+  }));
+  if (readingPosition <= chapters[0].center) return chapters[0].color;
+
+  for (let index = 0; index < chapters.length - 1; index += 1) {
+    const current = chapters[index];
+    const next = chapters[index + 1];
+    if (readingPosition > next.center) continue;
+    const progress = (readingPosition - current.center) / (next.center - current.center);
+    const easedProgress = progress * progress * (3 - 2 * progress);
+    return mixColors(current.color, next.color, easedProgress);
+  }
+
+  return chapters[chapters.length - 1].color;
 }
 
 function colorLuminance(color) {
@@ -331,16 +302,19 @@ function colorLuminance(color) {
 }
 
 function updateSectionTransitions() {
+  const projectSurface = projectSurfaceAtReadingPosition();
   sections.forEach((section, index) => {
     const targetColor = sectionBaseColor(section);
     const previousColor = index ? sectionBaseColor(sections[index - 1]) : targetColor;
     const distance = window.innerHeight * 0.72;
     const progress = Math.max(0, Math.min(1, (distance - section.getBoundingClientRect().top) / distance));
-    const surface = mixColors(previousColor, targetColor, progress);
+    const surface = projectSectionSet.has(section)
+      ? projectSurface
+      : mixColors(previousColor, targetColor, progress);
     const isLightSurface = colorLuminance(surface) > 0.18;
     section.style.setProperty("--section-surface", surface);
-    section.style.setProperty("--section-foreground", isLightSurface ? "#181512" : "#efebe5");
-    section.style.setProperty("--section-muted", isLightSurface ? "#625a54" : "#aaa39c");
+    section.style.setProperty("--section-foreground", isLightSurface ? "#352a28" : "#ede4d9");
+    section.style.setProperty("--section-muted", isLightSurface ? "#625754" : "#b5a89c");
   });
 }
 

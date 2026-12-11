@@ -3,27 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#352a28">
   <meta name="description" content="柔的个人作品集 — 数字艺术、交互体验与创意开发。">
   <title>柔 — Digital Artist & Creative Developer</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="circular-loader.css">
+  <link rel="stylesheet" href="components/DiscoverCursor/DiscoverCursor.css">
+  <link rel="stylesheet" href="preloader.css">
+  <link rel="stylesheet" href="components/HudFrame/HudFrame.css">
+  <link rel="stylesheet" href="components/PreloaderStars/PreloaderStars.css">
+  <script src="circular-loader.js" defer></script>
+  <script src="components/DiscoverCursor/DiscoverCursor.js" defer></script>
+  <script src="components/PreloaderStars/PreloaderStars.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="preloader.js" defer></script>
+  <script src="components/HudFrame/HudFrame.js" defer></script>
 </head>
 <body class="is-loading">
+  <hud-frame aria-hidden="true"></hud-frame>
   <div class="grain" aria-hidden="true"></div>
-  <div class="preloader" id="preloader">
-    <div class="preloader-content">
-      <span class="preloader-kicker">INITIALIZING / PERSONAL ARCHIVE</span>
-      <a class="preloader-button" href="#home" aria-label="进入作品集">
-        <svg class="progress-ring" viewBox="0 0 128 128" aria-hidden="true">
-          <defs><linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eec17b"></stop><stop offset="1" stop-color="#c995d5"></stop></linearGradient></defs>
-          <circle class="ring-track" cx="64" cy="64" r="60"></circle>
-          <circle class="ring-fg" cx="64" cy="64" r="60"></circle>
-        </svg>
-        <span class="preloader-button-text">DISCOVER <i>↗</i></span>
-        <span class="preloader-percent">00</span>
-      </a>
-      <span class="preloader-note">A SMALL WORLD, MADE BY HAND<br>CLICK TO STEP INSIDE</span>
+  <div class="preloader" id="preloader" aria-label="Website loading sequence" aria-hidden="true">
+    <div class="preloader-stage">
+      <preloader-stars aria-hidden="true"></preloader-stars>
+      <div class="preloader-interface" aria-hidden="true">
+        <div class="preloader-grid" aria-hidden="true"></div>
+        <div class="preloader-registration" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="preloader-percent" aria-hidden="true"><span id="preloader-percent">0</span><sup>%</sup></div>
+        <circular-loader id="preloader-loader" progress="0" color-theme="dich"></circular-loader>
+        <div class="preloader-side preloader-side-left">
+          <p><span class="preloader-text" data-final="C://SYSTEM_FILES"></span></p>
+          <p><span class="preloader-text" data-final="...PROTOCOL_BL/S"></span></p>
+          <p><span class="preloader-text" data-final="/////...2045"></span></p>
+          <p class="preloader-side-status"><span class="preloader-text" data-final="&lt;ACCESS GRANTED&gt;"></span></p>
+        </div>
+        <div class="preloader-side preloader-side-right">
+          <p><span class="preloader-text" data-final="D://DATA_CORE"></span></p>
+          <p><span class="preloader-text" data-final="...D!CH"></span></p>
+          <p><span class="preloader-text" data-final="/////...2045"></span></p>
+          <p class="preloader-side-status"><span class="preloader-text" data-final="&lt;FILE DECRYPTED&gt;"></span></p>
+        </div>
+        <p class="preloader-slogan">TURN UP THE VOLUME, BABY. THE FUTURE WON'T WAIT.</p>
+      </div>
+      <discover-cursor id="discover-cursor" background-color="#050505" text-size="clamp(7px, 1.15vmin, 11px)" max-movement="25px" smoothing=".16" animation-duration="320ms"></discover-cursor>
+      <div class="preloader-mask-grid" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
     </div>
   </div>
   <header class="site-header">
@@ -47,10 +73,14 @@
     <div class="menu-top"><span>INDEX / 2025—26</span><button class="menu-close" type="button" aria-label="关闭菜单">CLOSE <span>×</span></button></div>
     <div class="menu-body">
       <div class="menu-links">
-        <a class="menu-link" href="#home" data-preview="home"><span class="menu-number"><i>01</i></span><span>首页</span><span class="menu-link-en">HOME</span></a>
-        <a class="menu-link" href="#collections" data-preview="work"><span class="menu-number"><i>02</i></span><span>作品集</span><span class="menu-link-en">SELECTED WORK</span></a>
-        <a class="menu-link" href="#mission" data-preview="about"><span class="menu-number"><i>03</i></span><span>关于我</span><span class="menu-link-en">ABOUT</span></a>
-        <a class="menu-link" href="#contact" data-preview="contact"><span class="menu-number"><i>04</i></span><span>联系</span><span class="menu-link-en">CONTACT</span></a>
+        <a class="menu-link" href="#home" data-preview="home"><span class="menu-number"><i>00</i></span><span>首页</span><span class="menu-link-en">HOME</span></a>
+        <a class="menu-link" href="#mission" data-preview="about"><span class="menu-number"><i>01</i></span><span>关于我</span><span class="menu-link-en">ABOUT ME</span></a>
+        <a class="menu-link" href="#project-01" data-preview="work"><span class="menu-number"><i>02</i></span><span>契 COVENANTER</span><span class="menu-link-en">PROJECT 01</span></a>
+        <a class="menu-link" href="#project-02" data-preview="work"><span class="menu-number"><i>03</i></span><span>SELF AMUSEMENT</span><span class="menu-link-en">PROJECT 02</span></a>
+        <a class="menu-link" href="#project-03" data-preview="work"><span class="menu-number"><i>04</i></span><span>BOUNDLESS WEB</span><span class="menu-link-en">PROJECT 03</span></a>
+        <a class="menu-link" href="#project-04" data-preview="work"><span class="menu-number"><i>05</i></span><span>BOUNDLESS INSTALLATION</span><span class="menu-link-en">PROJECT 04</span></a>
+        <a class="menu-link" href="#past-drop" data-preview="about"><span class="menu-number"><i>06</i></span><span>FIELD NOTES</span><span class="menu-link-en">ARCHIVE</span></a>
+        <a class="menu-link" href="#contact" data-preview="contact"><span class="menu-number"><i>↗</i></span><span>联系</span><span class="menu-link-en">CONTACT</span></a>
       </div>
       <div class="menu-preview" data-preview="home" aria-hidden="true">
         <div class="preview-orb preview-orb-one"></div><div class="preview-orb preview-orb-two"></div>
@@ -61,7 +91,7 @@
   </nav>
 
   <main>
-    <section class="hero section-dark" id="home" data-section="HOME">
+    <section class="hero section-dark" id="home" data-section="00 / HOME">
       <div class="hero-grid" aria-hidden="true"></div>
       <canvas class="hero-ripple-canvas" id="hero-ripple" aria-hidden="true"></canvas>
       <div class="hero-copy">
@@ -69,7 +99,7 @@
         <h1 data-scroll-reveal>MAKE<br><span class="hero-outline">ROOM</span><span class="hero-period">.</span><br>FOR <em>WONDER</em></h1>
         <div class="hero-bottom">
           <p data-scroll-reveal>你好，我是柔。<br>在设计、代码与想象之间，创造值得停留的数字体验。</p>
-          <a class="round-link" href="#collections" aria-label="查看精选作品"><span>SCROLL<br>TO EXPLORE</span><i>↓</i></a>
+          <a class="round-link" href="#mission" aria-label="向下浏览作品集"><span>SCROLL<br>TO EXPLORE</span><i>↓</i></a>
           <span class="hero-index">G_001<br>INTERACTIVE PORTFOLIO</span>
         </div>
       </div>
@@ -84,73 +114,8 @@
       <div class="section-indicator"><span class="indicator-line"></span><span id="section-indicator">HOME</span><span>00 — 06</span></div>
     </section>
 
-    <section class="collections section-light" id="collections" data-section="SELECTED WORK" data-theme="orange">
-      <div class="section-heading">
-        <p class="eyebrow"><span>01 / COLLECTIONS</span><span>SELECTED WORK — 2023/26</span></p>
-        <div class="heading-row"><h2 data-scroll-reveal>柔 <span class="heading-light">// COLLECTIONS</span><sup>04</sup></h2><p data-scroll-reveal>一些关于感知、材料<br>与数字边界的实验。</p></div>
-      </div>
-      <div class="collections-layout">
-        <aside class="collection-side-notes" aria-label="项目说明">
-          <span class="side-note-cross">+++</span>
-          <p>DESIGN<br>MEETS<br>THE UNSEEN</p>
-          <span class="side-note-code">&lt; BODY {<br><br>SERIES: 01<br>ENERGY: CURIOUS<br>STYLE: PLAYFUL<br>CODE: CREATIVE<br><br>+++<br>MAKE ROOM<br>FOR WONDER<br>}</span>
-          <span class="side-note-axis">X 018° / Y 042°</span>
-        </aside>
-        <div class="collection-detail">
-          <div class="detail-top"><span class="eyebrow">FEATURED PROJECT <i id="project-tag">— 01</i></span><span class="detail-cross">⊹</span></div>
-          <div class="showcase" id="showcase">
-            <div class="showcase-orbit"></div><div class="showcase-orbit showcase-orbit-two"></div>
-            <svg class="showcase-art" viewBox="0 0 440 440" role="img" aria-label="Oraniths 项目抽象视觉">
-              <defs>
-                <linearGradient id="flower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8c5a1"/><stop offset=".48" stop-color="#e77e67"/><stop offset="1" stop-color="#7c354b"/></linearGradient>
-                <radialGradient id="core"><stop stop-color="#fff1d2"/><stop offset=".45" stop-color="#f5ac68"/><stop offset="1" stop-color="#bd4861"/></radialGradient>
-              </defs>
-              <g class="showcase-petals" fill="url(#flower)">
-                <ellipse cx="220" cy="118" rx="38" ry="97"/><ellipse cx="220" cy="118" rx="38" ry="97" transform="rotate(45 220 220)"/><ellipse cx="220" cy="118" rx="38" ry="97" transform="rotate(90 220 220)"/><ellipse cx="220" cy="118" rx="38" ry="97" transform="rotate(135 220 220)"/>
-              </g>
-              <circle cx="220" cy="220" r="58" fill="url(#core)"/><circle cx="220" cy="220" r="22" fill="#171212"/><circle cx="213" cy="212" r="7" fill="#fff3db" opacity=".8"/>
-              <path d="M88 302c56-30 83-15 132 0s83 30 132 0" fill="none" stroke="#f8d4b8" stroke-opacity=".55" stroke-width="1"/>
-            </svg>
-            <span class="showcase-coordinate">O—01<br>BOTANICAL STUDY</span>
-            <span class="showcase-caption">FIG. 01 <i>— A STUDY IN BLOOM</i></span>
-          </div>
-          <div class="detail-copy">
-            <div><h3 id="project-title">ORANITHS</h3><span class="detail-subtitle" id="project-subtitle">A DIGITAL GARDEN / 2025</span></div>
-            <p id="project-description">一个会呼吸的虚拟植物档案。以生成式形态探索自然与技术的共生，让每一次浏览都像一次温柔的发现。</p>
-          </div>
-          <a class="text-link" id="project-link" href="#contact"><span>LET'S TALK ABOUT THIS</span><i>↗</i></a>
-        </div>
-        <div class="collection-cards" aria-label="选择作品">
-          <button class="collection-card active" type="button" data-project="0" aria-label="选择作品 01 Oraniths" aria-pressed="true">
-            <span class="card-number">01<span> / 04</span></span>
-            <span class="card-art card-art-one"><i></i><b></b><em></em><small>O</small></span>
-            <span class="card-caption"><b>ORANITHS</b><span>VIRTUAL BOTANICAL / 2025</span></span>
-            <span class="card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          </button>
-          <button class="collection-card" type="button" data-project="1" aria-label="选择作品 02 Anturax" aria-pressed="false">
-            <span class="card-number">02<span> / 04</span></span>
-            <span class="card-art card-art-two"><i></i><b></b><em></em><small>A</small></span>
-            <span class="card-caption"><b>ANTURAX</b><span>SPATIAL IDENTITY / 2024</span></span>
-            <span class="card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          </button>
-          <div class="collection-card card-coming" aria-disabled="true">
-            <span class="card-number">03</span>
-            <span class="coming-art"><span>COMING<br>SOON</span><b>+</b></span>
-            <span class="card-caption"><b>NEW WORLD</b><span>COMING SOON</span></span>
-          </div>
-          <div class="collection-card card-coming card-coming-last" aria-disabled="true">
-            <span class="card-number">04</span>
-            <span class="coming-art"><span>COMING<br>SOON</span><b>+</b></span>
-            <span class="card-caption"><b>IN THE MAKING</b><span>COMING SOON</span></span>
-          </div>
-        </div>
-        <h2 class="collection-display-title" aria-live="polite" data-scroll-reveal><span id="collection-display-name">ORANITHS</span><span class="collection-display-meta" id="collection-display-meta">G_001 · BOTANICAL FORM</span></h2>
-      </div>
-      <div class="section-footnote"><span>+++ A COLLECTION OF CURIOSITIES +++</span><span>DRAG NOTHING. JUST SCROLL.</span></div>
-    </section>
-
-    <section class="mission section-dark" id="mission" data-section="A LITTLE ABOUT ME">
-      <div class="mission-top"><p class="eyebrow"><span>02 / A LITTLE ABOUT ME</span><span>DESIGNER — DEVELOPER — DAYDREAMER</span></p></div>
+    <section class="mission section-dark" id="mission" data-section="01 / ABOUT ME">
+      <div class="mission-top"><p class="eyebrow"><span>01 / ABOUT ME</span><span>DESIGNER — DEVELOPER — DAYDREAMER</span></p></div>
       <div class="mission-layout">
         <div class="mission-visual">
           <div class="mission-visual-grid"></div>
@@ -183,8 +148,92 @@
       </div>
     </section>
 
-    <section class="past-drop section-dark" id="past-drop" data-section="FIELD NOTES">
-      <div class="past-heading"><p class="eyebrow"><span>03 / FIELD NOTES</span><span>FRAGMENTS FROM THE PROCESS</span></p><h2 data-scroll-reveal>PAST—<em>DROP</em><span> VOL. 01</span></h2><p data-scroll-reveal>灵感碎片，生长中的形状，以及一些路过的风景。</p></div>
+    <section class="project-chapter" id="project-01" data-section="02 / COVENANTER" data-theme="covenanter">
+      <div class="project-chapter-inner">
+        <header class="project-chapter-heading">
+          <p class="eyebrow"><span>02 / PROJECT 01</span><span>PROCESSING × AFTER EFFECTS</span></p>
+          <h2 data-scroll-reveal>契 COVENANTER<sup>01</sup></h2>
+        </header>
+        <div class="project-chapter-layout">
+          <div class="project-chapter-copy">
+            <span class="project-chapter-code">G_001 / 2025</span>
+            <p class="project-chapter-placeholder">作品简介预留位置。<br>在这里补充对作品概念与观看方式的简短介绍。</p>
+            <a class="project-detail-link" href="projects/01-covenanter.html"><span>进入作品详情</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <figure class="project-chapter-player">
+            <video src="assets/videos/project-01.mp4" poster="assets/projects/project-01.jpg" controls playsinline preload="none" aria-label="契 COVENANTER 作品视频"></video>
+            <figcaption><span>FIG. 01 — COVENANTER</span><span>PROCESSING × AE</span></figcaption>
+          </figure>
+        </div>
+        <span class="project-chapter-index" aria-hidden="true">02 — 05</span>
+      </div>
+    </section>
+
+    <section class="project-chapter" id="project-02" data-section="03 / SELF AMUSEMENT" data-theme="amusement">
+      <div class="project-chapter-inner">
+        <header class="project-chapter-heading">
+          <p class="eyebrow"><span>03 / PROJECT 02</span><span>TOUCHDESIGNER × PREMIERE</span></p>
+          <h2 data-scroll-reveal>SELF AMUSEMENT PARK<sup>02</sup></h2>
+        </header>
+        <div class="project-chapter-layout">
+          <div class="project-chapter-copy">
+            <span class="project-chapter-code">G_002 / 2025</span>
+            <p class="project-chapter-placeholder">作品简介预留位置。<br>在这里补充对作品概念与观看方式的简短介绍。</p>
+            <a class="project-detail-link" href="projects/02-self-amusement-park.html"><span>进入作品详情</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <figure class="project-chapter-player">
+            <video src="assets/videos/project-02.mp4" poster="assets/projects/project-02.jpg" controls playsinline preload="none" aria-label="Self Amusement Park 作品视频"></video>
+            <figcaption><span>FIG. 02 — SELF AMUSEMENT PARK</span><span>TOUCHDESIGNER × PREMIERE</span></figcaption>
+          </figure>
+        </div>
+        <span class="project-chapter-index" aria-hidden="true">03 — 05</span>
+      </div>
+    </section>
+
+    <section class="project-chapter" id="project-03" data-section="04 / BOUNDLESS CRADLE WEB" data-theme="cradle-web">
+      <div class="project-chapter-inner">
+        <header class="project-chapter-heading">
+          <p class="eyebrow"><span>04 / PROJECT 03</span><span>WEB EXPERIENCE</span></p>
+          <h2 data-scroll-reveal><span class="project-title-word">BOUNDLESS</span> <span class="project-title-word">CRADLE</span><sup>03</sup></h2>
+        </header>
+        <div class="project-chapter-layout">
+          <div class="project-chapter-copy">
+            <span class="project-chapter-code">G_003 / WEB</span>
+            <p class="project-chapter-placeholder">作品简介预留位置。<br>在这里补充对作品概念与观看方式的简短介绍。</p>
+            <a class="project-detail-link" href="projects/03-boundless-cradle-web.html"><span>进入作品详情</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <figure class="project-chapter-player">
+            <video src="assets/videos/project-03.mp4" poster="assets/projects/project-03.jpg" controls playsinline preload="none" aria-label="Boundless Cradle 网页体验作品视频"></video>
+            <figcaption><span>FIG. 03 — BOUNDLESS CRADLE / WEB</span><span>WEB EXPERIENCE</span></figcaption>
+          </figure>
+        </div>
+        <span class="project-chapter-index" aria-hidden="true">04 — 05</span>
+      </div>
+    </section>
+
+    <section class="project-chapter" id="project-04" data-section="05 / BOUNDLESS CRADLE INSTALLATION" data-theme="cradle-installation">
+      <div class="project-chapter-inner">
+        <header class="project-chapter-heading">
+          <p class="eyebrow"><span>05 / PROJECT 04</span><span>INSTALLATION FILM</span></p>
+          <h2 data-scroll-reveal><span class="project-title-word">BOUNDLESS</span> <span class="project-title-word">CRADLE</span><sup>04</sup></h2>
+        </header>
+        <div class="project-chapter-layout">
+          <div class="project-chapter-copy">
+            <span class="project-chapter-code">G_004 / INSTALLATION</span>
+            <p class="project-chapter-placeholder">作品简介预留位置。<br>在这里补充对作品概念与观看方式的简短介绍。</p>
+            <a class="project-detail-link" href="projects/04-boundless-cradle-installation.html"><span>进入作品详情</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <figure class="project-chapter-player">
+            <video src="assets/videos/project-04.mp4" poster="assets/projects/project-04.jpg" controls playsinline preload="none" aria-label="Boundless Cradle 装置影像作品视频"></video>
+            <figcaption><span>FIG. 04 — BOUNDLESS CRADLE</span><span>INSTALLATION FILM</span></figcaption>
+          </figure>
+        </div>
+        <span class="project-chapter-index" aria-hidden="true">05 — 05</span>
+      </div>
+    </section>
+
+    <section class="past-drop section-dark" id="past-drop" data-section="06 / FIELD NOTES">
+      <div class="past-heading"><p class="eyebrow"><span>06 / FIELD NOTES</span><span>FRAGMENTS FROM THE PROCESS</span></p><h2 data-scroll-reveal>PAST—<em>DROP</em><span> VOL. 01</span></h2><p data-scroll-reveal>灵感碎片，生长中的形状，以及一些路过的风景。</p></div>
       <div class="drop-viewport"><div class="drop-track" id="drop-track">
         <article class="drop-item drop-one"><div class="drop-image"><span class="drop-flower">✳</span><span class="drop-stamp">STUDY<br>NO. 01</span></div><p><b>SOFT MATTER</b><span>01 — FORM STUDY</span></p></article>
         <article class="drop-item drop-two"><div class="drop-image"><span class="drop-shape">◒</span><span class="drop-stamp">FIELD<br>NOTE 02</span></div><p><b>AFTER IMAGE</b><span>02 — LIGHT TEST</span></p></article>
@@ -196,21 +245,7 @@
       <div class="drop-footer"><span>SCROLL TO MOVE THROUGH THE ARCHIVE <i>↓</i></span><span>06 / 06 — STILL IN PROGRESS</span></div>
     </section>
 
-    <section class="gallery section-light" id="gallery" data-section="VISUAL INDEX">
-      <div class="gallery-top"><p class="eyebrow"><span>04 / VISUAL INDEX</span><span>AN INCOMPLETE ARCHIVE</span></p>
-        <button class="gallery-switch" type="button" aria-label="切换图库视图" aria-pressed="false"><span class="switch-icon">◫</span><span class="switch-copy"><b>CHANGE</b><i>THE VIEW</i></span><span class="switch-knob"><i></i></span></button>
-      </div>
-      <div class="gallery-heading"><h2 data-scroll-reveal>NOTES FROM<br><em>ANOTHER</em> WORLD<span>+</span></h2><p data-scroll-reveal>Ideas are everywhere.<br>Some just need a different light.</p></div>
-      <div class="gallery-grid">
-        <figure class="gallery-tile tile-large"><div class="tile-art tile-art-one"><span>≈</span><i></i></div><figcaption><span>01 / TIDAL MEMORY</span><span>OBJECT STUDY</span></figcaption></figure>
-        <figure class="gallery-tile tile-tall"><div class="tile-art tile-art-two"><span>◌</span><i></i></div><figcaption><span>02 / SOFT SIGNAL</span><span>LIGHT EXPERIMENT</span></figcaption></figure>
-        <figure class="gallery-tile"><div class="tile-art tile-art-three"><span>✳</span><i></i></div><figcaption><span>03 / WILD FORM</span><span>GENERATIVE STUDY</span></figcaption></figure>
-        <figure class="gallery-tile tile-wide"><div class="tile-art tile-art-four"><span>◎</span><i></i></div><figcaption><span>04 / BETWEEN WORLDS</span><span>SPATIAL NOTES</span></figcaption></figure>
-      </div>
-      <div class="gallery-footer"><span>G_002 — VISUAL EXPERIMENTS</span><span>MORE SOON, ALWAYS</span></div>
-    </section>
-
-    <section class="contact section-dark" id="contact" data-section="THE FUTURE">
+    <section class="contact section-dark" id="contact" data-section="CONTACT">
       <div class="bottom-header"><span>ROU // BOTTOM</span><a href="#home">BACK TO TOP ↑</a></div>
       <h2 class="future-title" data-scroll-reveal>INTO THE FUTURE</h2>
       <div class="future-stage">

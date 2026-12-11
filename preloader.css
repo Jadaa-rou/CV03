@@ -1,0 +1,270 @@
+#preloader {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #e8e2df;
+  font-family: "DM Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+  pointer-events: auto;
+}
+
+.preloader-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #050505;
+}
+
+.preloader-stars {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.preloader-interface {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity .32s ease;
+}
+
+.preloader-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    linear-gradient(to right, transparent 19.94%, rgba(147, 143, 148, .14) 20%, transparent 20.06%, transparent 79.94%, rgba(147, 143, 148, .14) 80%, transparent 80.06%),
+    linear-gradient(to bottom, transparent 19.94%, rgba(147, 143, 148, .14) 20%, transparent 20.06%, transparent 79.94%, rgba(147, 143, 148, .14) 80%, transparent 80.06%),
+    linear-gradient(rgba(155, 151, 158, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155, 151, 158, .045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 20vh, 12.5vw 100%;
+  transition: opacity .8s ease;
+}
+
+#preloader.is-started .preloader-grid {
+  opacity: 1;
+}
+
+.preloader-registration {
+  position: absolute;
+  inset: 20%;
+  opacity: 0;
+  transition: opacity .65s ease .18s;
+}
+
+#preloader.is-started .preloader-registration {
+  opacity: 1;
+}
+
+.preloader-registration i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: rgba(232, 226, 223, .74);
+  border-style: solid;
+}
+
+.preloader-registration i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.preloader-registration i:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.preloader-registration i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.preloader-registration i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
+
+.preloader-percent {
+  position: absolute;
+  top: 6.5vh;
+  left: 50%;
+  color: #e7e1df;
+  font-size: clamp(15px, 1.2vw, 21px);
+  letter-spacing: .035em;
+  transform: translateX(-50%);
+}
+
+.preloader-percent sup {
+  margin-left: 2px;
+  color: #bcb5b6;
+  font-size: .56em;
+  vertical-align: 35%;
+}
+
+#preloader-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+.preloader-side {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: clamp(130px, 14vw, 250px);
+  color: rgba(232, 226, 223, .84);
+  font-size: clamp(7px, .58vw, 10px);
+  line-height: 1.72;
+  letter-spacing: .055em;
+  transform: translateY(-50%);
+}
+
+.preloader-side-left {
+  left: clamp(24px, 5.2vw, 120px);
+}
+
+.preloader-side-right {
+  right: clamp(24px, 5.2vw, 120px);
+  text-align: right;
+}
+
+.preloader-side p {
+  min-height: 1.72em;
+  margin: 0;
+  white-space: pre;
+}
+
+.preloader-side-status {
+  color: #d3a9bc;
+}
+
+.preloader-text {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.preloader-text.is-visible {
+  opacity: 1;
+}
+
+.preloader-text.is-resolved {
+  color: inherit;
+}
+
+.preloader-side-status .preloader-text.is-resolved {
+  color: #d5adc1;
+}
+
+.preloader-slogan {
+  position: absolute;
+  bottom: 9.2vh;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  color: #d8c8bc;
+  font-size: clamp(7px, .62vw, 10px);
+  letter-spacing: .13em;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.preloader-slogan.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.preloader-mask-grid {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(3, 1fr);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader-mask-grid i {
+  display: block;
+  background: #050505;
+  transition: transform 1.65s cubic-bezier(.76, 0, .24, 1);
+}
+
+.preloader-mask-grid i:nth-child(1) { transform: translate(-110%, -110%); }
+.preloader-mask-grid i:nth-child(2) { transform: translateY(-110%); }
+.preloader-mask-grid i:nth-child(3) { transform: translate(110%, -110%); }
+.preloader-mask-grid i:nth-child(4) { transform: translateX(-110%); }
+.preloader-mask-grid i:nth-child(5) { transform: translateY(110%); }
+.preloader-mask-grid i:nth-child(6) { transform: translate(110%, 110%); }
+
+#preloader:not(.is-revealing) .preloader-mask-grid i {
+  transform: translate(0, 0);
+}
+
+#preloader.is-revealing .preloader-stage {
+  background: transparent;
+}
+
+#preloader.is-revealing .preloader-mask-grid {
+  opacity: 1;
+}
+
+#preloader.is-revealing .preloader-interface {
+  opacity: 0;
+}
+
+#preloader.is-revealing discover-cursor {
+  opacity: 0;
+}
+
+#preloader.is-revealing .preloader-mask-grid i:nth-child(1) { transition-delay: 0ms; }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(2) { transition-delay: 100ms; }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(3) { transition-delay: 180ms; }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(4) { transition-delay: 80ms; }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(5) { transition-delay: 210ms; }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(6) { transition-delay: 130ms; }
+
+#preloader.is-revealing .preloader-mask-grid i:nth-child(1) { transform: translate(-110%, -110%); }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(2) { transform: translateY(-110%); }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(3) { transform: translate(110%, -110%); }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(4) { transform: translateX(-110%); }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(5) { transform: translateY(110%); }
+#preloader.is-revealing .preloader-mask-grid i:nth-child(6) { transform: translate(110%, 110%); }
+
+@media (max-width: 760px) {
+  .preloader-percent {
+    top: 5vh;
+  }
+
+  .preloader-side {
+    top: 13vh;
+    width: 42vw;
+    font-size: clamp(6px, 1.55vw, 8px);
+    line-height: 1.65;
+    transform: none;
+  }
+
+  .preloader-side-left {
+    left: 5vw;
+  }
+
+  .preloader-side-right {
+    right: 5vw;
+  }
+
+  .preloader-side p {
+    min-height: 1.65em;
+  }
+
+  .preloader-slogan {
+    bottom: 5vh;
+    font-size: clamp(6px, 1.55vw, 8px);
+    letter-spacing: .08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-grid,
+  .preloader-registration,
+  .preloader-slogan,
+  .preloader-interface,
+  .preloader-mask-grid i {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+}

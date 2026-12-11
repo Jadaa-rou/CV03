@@ -1,0 +1,11 @@
+preloader-stars {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.preloader-stars__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

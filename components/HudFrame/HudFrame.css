@@ -1,0 +1,58 @@
+hud-frame {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hud-frame__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hud-frame__shell {
+  fill: #09090a;
+  fill-rule: evenodd;
+}
+
+.hud-frame__edge,
+.hud-frame__detail,
+.hud-frame__accent {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.hud-frame__edge {
+  stroke: rgba(237, 228, 217, .34);
+  stroke-width: 1;
+}
+
+.hud-frame__detail {
+  stroke: rgba(237, 228, 217, .5);
+  stroke-width: 1;
+}
+
+.hud-frame__accent {
+  stroke: rgba(179, 146, 180, .62);
+  stroke-width: 1;
+}
+
+.hud-frame__label {
+  fill: rgba(237, 228, 217, .7);
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-anchor: middle;
+}
+
+@media (max-width: 600px) {
+  .hud-frame__label {
+    font-size: 6px;
+    letter-spacing: .5px;
+  }
+}
