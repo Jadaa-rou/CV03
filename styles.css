@@ -175,6 +175,37 @@ button {
   letter-spacing: .1em;
 }
 
+
+.sound-toggle {
+  position: relative;
+  padding: 8px 12px;
+  border: 1px solid rgba(170, 163, 156, .38);
+}
+
+.sound-hint {
+  display: inline-flex;
+  align-items: center;
+  min-width: 64px;
+  color: #aaa39c;
+  font: 8px var(--mono);
+  letter-spacing: .12em;
+  opacity: .72;
+  animation: sound-hint-breathe 1.8s ease-in-out infinite;
+}
+
+.sound-toggle[aria-pressed="true"] .sound-hint {
+  display: none;
+}
+
+@keyframes sound-hint-breathe {
+  0%, 100% {
+    opacity: .42;
+  }
+  50% {
+    opacity: .92;
+  }
+}
+
 .sound-label {
   color: #aaa39c;
 }
