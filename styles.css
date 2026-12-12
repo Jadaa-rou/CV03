@@ -531,6 +531,27 @@ button {
   background: var(--pink)
 }
 
+[data-typewriter] .reveal-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.12em);
+  filter: blur(4px);
+  transition: opacity .02s steps(1, end), transform .12s ease-out, filter .12s ease-out;
+  transition-delay: calc(var(--char-index) * 45ms);
+}
+
+[data-typewriter-state="retracting"] .reveal-char {
+  opacity: 0;
+  transform: translateY(.08em);
+  filter: blur(3px);
+  transition: opacity .02s steps(1, end), transform .1s ease-in, filter .1s ease-in;
+  transition-delay: calc(var(--reverse-index) * 35ms);
+}
+
+[data-typewriter-state="hidden"] .reveal-char {
+  transition: none !important;
+}
+
 .reveal-char {
   display: inline-block;
   opacity: 0;
@@ -1572,7 +1593,9 @@ button {
 .past-drop {
   padding: 88px 0 28px;
   overflow: hidden;
-  border-top: 1px solid #242220
+  border-top: 1px solid #242220;
+  background-image: radial-gradient(rgba(237, 228, 217, .16) .9px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 .past-heading {
@@ -1930,7 +1953,9 @@ button {
   overflow: hidden;
   padding: 70px 8.5vw 25px;
   background-color: var(--section-surface, var(--ink));
-  color: var(--section-foreground, var(--paper))
+  background-image: radial-gradient(rgba(237, 228, 217, .16) .9px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--section-foreground, var(--paper));
 }
 
 .contact-glow {
@@ -4057,7 +4082,7 @@ button {
   scroll-margin-top: -82px;
   color: var(--section-foreground, var(--ink));
   background-color: var(--section-surface, var(--project-surface));
-  background-image: radial-gradient(rgba(237, 228, 217, .055) .7px, transparent .9px);
+  background-image: radial-gradient(rgba(237, 228, 217, .16) .9px, transparent 1px);
   background-size: 18px 18px;
 }
 
@@ -4632,7 +4657,8 @@ button {
   overflow: hidden;
   padding: clamp(102px, 13vh, 132px) clamp(54px, 7vw, 118px) 28px;
   background-color: var(--section-surface, var(--ink));
-  background-image: radial-gradient(ellipse at 48% 43%, color-mix(in srgb, var(--orange) 12%, transparent), transparent 58%);
+  background-image: radial-gradient(ellipse at 48% 43%, color-mix(in srgb, var(--orange) 12%, transparent), transparent 58%), radial-gradient(rgba(237, 228, 217, .16) .9px, transparent 1px);
+  background-size: 100% 100%, 18px 18px;
   color: var(--section-foreground, var(--paper));
 }
 

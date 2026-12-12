@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#352a28">
-  <meta name="description" content="JADA ELSEWHERE — an independent digital environment for creative experiments and selected work.">
+  <meta name="description"
+    content="JADA ELSEWHERE — an independent digital environment for creative experiments and selected work.">
   <title>JADA ELSEWHERE — Digital Environment</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="circular-loader.css">
@@ -28,6 +30,7 @@
   </script>
   <script type="module" src="components/HeroScene/HeroScene.js"></script>
 </head>
+
 <body class="is-loading">
   <hud-frame aria-hidden="true"></hud-frame>
   <div class="grain" aria-hidden="true"></div>
@@ -55,7 +58,8 @@
         </div>
         <p class="preloader-slogan">TURN UP THE VOLUME, BABY. THE FUTURE WON'T WAIT.</p>
       </div>
-      <discover-cursor id="discover-cursor" background-color="#050505" text-size="clamp(7px, 1.15vmin, 11px)" max-movement="25px" smoothing=".16" animation-duration="320ms"></discover-cursor>
+      <discover-cursor id="discover-cursor" background-color="#050505" text-size="clamp(7px, 1.15vmin, 11px)"
+        max-movement="25px" smoothing=".16" animation-duration="320ms"></discover-cursor>
       <div class="preloader-mask-grid" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
@@ -79,17 +83,23 @@
   </header>
 
   <nav class="menu-overlay" id="site-menu" aria-label="主导航" aria-hidden="true">
-    <div class="menu-top"><span>INDEX / 2025—26</span><button class="menu-close" type="button" aria-label="关闭菜单">CLOSE <span>×</span></button></div>
+    <div class="menu-top"><span>INDEX / 2025—26</span><button class="menu-close" type="button" aria-label="关闭菜单">CLOSE
+        <span>×</span></button></div>
     <div class="menu-body">
       <div class="menu-links">
-        <a class="menu-link" href="#home" data-preview="home"><span class="menu-number"><i>00</i></span><span>首页</span><span class="menu-link-en">HOME</span></a>
-        <a class="menu-link" href="#mission" data-preview="about"><span class="menu-number"><i>01</i></span><span>关于我</span><span class="menu-link-en">ABOUT ME</span></a>
+        <a class="menu-link" href="#home" data-preview="home"><span
+            class="menu-number"><i>00</i></span><span>首页</span><span class="menu-link-en">HOME</span></a>
+        <a class="menu-link" href="#mission" data-preview="about"><span
+            class="menu-number"><i>01</i></span><span>关于我</span><span class="menu-link-en">ABOUT ME</span></a>
         <div id="project-menu-links" class="menu-project-links"></div>
-        <a class="menu-link" href="#past-drop" data-preview="about"><span class="menu-number"><i>06</i></span><span>FIELD NOTES</span><span class="menu-link-en">ARCHIVE</span></a>
-        <a class="menu-link" href="#contact" data-preview="contact"><span class="menu-number"><i>↗</i></span><span>联系</span><span class="menu-link-en">CONTACT</span></a>
+        <a class="menu-link" href="#past-drop" data-preview="about"><span
+            class="menu-number"><i>06</i></span><span>FIELD NOTES</span><span class="menu-link-en">ARCHIVE</span></a>
+        <a class="menu-link" href="#contact" data-preview="contact"><span
+            class="menu-number"><i>↗</i></span><span>联系</span><span class="menu-link-en">CONTACT</span></a>
       </div>
       <div class="menu-preview" data-preview="home" aria-hidden="true">
-        <div class="preview-orb preview-orb-one"></div><div class="preview-orb preview-orb-two"></div>
+        <div class="preview-orb preview-orb-one"></div>
+        <div class="preview-orb preview-orb-two"></div>
         <span id="menu-preview-caption">AN OPEN SPACE<br>FOR NEW IDEAS</span>
       </div>
     </div>
@@ -122,7 +132,8 @@
         <a class="hero-scroll" href="#mission" aria-label="向下浏览作品集">SCROLL TO EXPLORE <i>↓</i></a>
         <p class="hero-coordinate hero-coordinate-bottom">FIELD RECORD<br>31°13′N / 121°28′E</p>
       </div>
-      <div class="section-indicator"><span class="indicator-line"></span><span id="section-indicator">HOME</span><span>00 — 06</span></div>
+      <div class="section-indicator"><span class="indicator-line"></span><span
+          id="section-indicator">HOME</span><span>00 — 06</span></div>
     </section>
 
     <section class="mission section-dark" id="mission" data-section="01 / ABOUT ME">
@@ -146,7 +157,7 @@
         <div class="mission-content">
           <div class="mission-intro">
             <span class="about-profile-index">02 / PROFILE</span>
-            <h2 data-scroll-reveal>JADA</h2>
+            <h2 data-typewriter>JADA</h2>
             <p class="about-profile-role">DIGITAL MEDIA ART — ART &amp; TECHNOLOGY</p>
           </div>
           <div class="about-practice-label"><span>CREATIVE PRACTICE</span><span>01 — 03</span></div>
@@ -158,32 +169,66 @@
         </div>
       </div>
 
-      <h1 class="about-display-title">ABOUT ME</h1>
-      <div class="about-footer"><span>PERSONAL ARCHIVE / 001</span><span>PORTRAIT / FILE 001</span><span>JADA ELSEWHERE</span></div>
+      <h1 class="about-display-title" data-typewriter>ABOUT ME</h1>
+      <div class="about-footer"><span>PERSONAL ARCHIVE / 001</span><span>PORTRAIT / FILE 001</span><span>JADA
+          ELSEWHERE</span></div>
     </section>
 
     <div id="project-chapters" aria-label="精选作品"></div>
 
     <section class="past-drop section-dark" id="past-drop" data-section="06 / FIELD NOTES">
-      <div class="past-heading"><p class="eyebrow"><span>06 / FIELD NOTES</span><span>FRAGMENTS FROM THE PROCESS</span></p><h2 data-scroll-reveal>PAST—<em>DROP</em><span> VOL. 01</span></h2><p data-scroll-reveal>灵感碎片，生长中的形状，以及一些路过的风景。</p></div>
-      <div class="drop-viewport"><div class="drop-track" id="drop-track">
-        <article class="drop-item drop-one"><div class="drop-image"><span class="drop-flower">✳</span><span class="drop-stamp">STUDY<br>NO. 01</span></div><p><b>SOFT MATTER</b><span>01 — FORM STUDY</span></p></article>
-        <article class="drop-item drop-two"><div class="drop-image"><span class="drop-shape">◒</span><span class="drop-stamp">FIELD<br>NOTE 02</span></div><p><b>AFTER IMAGE</b><span>02 — LIGHT TEST</span></p></article>
-        <article class="drop-item drop-three"><div class="drop-image"><span class="drop-shape">◎</span><span class="drop-stamp">OBJECT<br>NO. 03</span></div><p><b>QUIET ORBIT</b><span>03 — SPATIAL SKETCH</span></p></article>
-        <article class="drop-item drop-four"><div class="drop-image"><span class="drop-flower">✺</span><span class="drop-stamp">COLOR<br>STUDY 04</span></div><p><b>WARM STATIC</b><span>04 — COLOR FIELD</span></p></article>
-        <article class="drop-item drop-five"><div class="drop-image"><span class="drop-shape">◉</span><span class="drop-stamp">SIGNAL<br>NO. 05</span></div><p><b>NEW SIGNAL</b><span>05 — DIGITAL BLOOM</span></p></article>
-        <article class="drop-item drop-six"><div class="drop-image"><span class="drop-shape">⌘</span><span class="drop-stamp">ARCHIVE<br>06 / 25</span></div><p><b>OPEN ARCHIVE</b><span>06 — COLLECTED THINGS</span></p></article>
-      </div></div>
-      <div class="drop-footer"><span>SCROLL TO MOVE THROUGH THE ARCHIVE <i>↓</i></span><span>06 / 06 — STILL IN PROGRESS</span></div>
+      <div class="past-heading">
+        <p class="eyebrow"><span>06 / FIELD NOTES</span><span>FRAGMENTS FROM THE PROCESS</span></p>
+        <h2 data-scroll-reveal>PAST—<em>DROP</em><span> VOL. 01</span></h2>
+        <p data-scroll-reveal>灵感碎片，生长中的形状，以及一些路过的风景。</p>
+      </div>
+      <div class="drop-viewport">
+        <div class="drop-track" id="drop-track">
+          <article class="drop-item drop-one">
+            <div class="drop-image"><span class="drop-flower">✳</span><span class="drop-stamp">STUDY<br>NO. 01</span>
+            </div>
+            <p><b>SOFT MATTER</b><span>01 — FORM STUDY</span></p>
+          </article>
+          <article class="drop-item drop-two">
+            <div class="drop-image"><span class="drop-shape">◒</span><span class="drop-stamp">FIELD<br>NOTE 02</span>
+            </div>
+            <p><b>AFTER IMAGE</b><span>02 — LIGHT TEST</span></p>
+          </article>
+          <article class="drop-item drop-three">
+            <div class="drop-image"><span class="drop-shape">◎</span><span class="drop-stamp">OBJECT<br>NO. 03</span>
+            </div>
+            <p><b>QUIET ORBIT</b><span>03 — SPATIAL SKETCH</span></p>
+          </article>
+          <article class="drop-item drop-four">
+            <div class="drop-image"><span class="drop-flower">✺</span><span class="drop-stamp">COLOR<br>STUDY 04</span>
+            </div>
+            <p><b>WARM STATIC</b><span>04 — COLOR FIELD</span></p>
+          </article>
+          <article class="drop-item drop-five">
+            <div class="drop-image"><span class="drop-shape">◉</span><span class="drop-stamp">SIGNAL<br>NO. 05</span>
+            </div>
+            <p><b>NEW SIGNAL</b><span>05 — DIGITAL BLOOM</span></p>
+          </article>
+          <article class="drop-item drop-six">
+            <div class="drop-image"><span class="drop-shape">⌘</span><span class="drop-stamp">ARCHIVE<br>06 / 25</span>
+            </div>
+            <p><b>OPEN ARCHIVE</b><span>06 — COLLECTED THINGS</span></p>
+          </article>
+        </div>
+      </div>
+      <div class="drop-footer"><span>SCROLL TO MOVE THROUGH THE ARCHIVE <i>↓</i></span><span>06 / 06 — STILL IN
+          PROGRESS</span></div>
     </section>
 
     <section class="contact section-dark" id="contact" data-section="CONTACT">
       <div class="bottom-header"><span>ROU // BOTTOM</span><a href="#home">BACK TO TOP ↑</a></div>
       <h2 class="future-title" data-scroll-reveal>INTO THE FUTURE</h2>
       <div class="future-stage">
-        <p class="future-side-note future-side-left">C://SYSTEM_FILES<br>...PROTOCOL_BL/S<br>/////....2045<br>&lt;ACCESS GRANTED&gt;</p>
+        <p class="future-side-note future-side-left">C://SYSTEM_FILES<br>...PROTOCOL_BL/S<br>/////....2045<br>&lt;ACCESS
+          GRANTED&gt;</p>
         <div class="future-wave-frame"><canvas id="future-wave" aria-label="随鼠标移动起伏的声波线条"></canvas></div>
-        <p class="future-side-note future-side-right">D://DATA_CORE<br>ROU<br>/////....2045<br>&lt;FILE DECRYPTED&gt;</p>
+        <p class="future-side-note future-side-right">D://DATA_CORE<br>ROU<br>/////....2045<br>&lt;FILE DECRYPTED&gt;
+        </p>
       </div>
       <div class="future-credits">
         <p>SITE BY:<br>柔 / INDEPENDENT STUDIO</p>
@@ -193,14 +238,18 @@
         <p class="future-awards">AWARDS<br>MADE WITH CURIOSITY</p>
       </div>
       <footer class="site-footer">
-        <a class="footer-brand" href="#home">柔<span>®</span></a><span class="footer-note">DESIGNED WITH CURIOSITY<br>BUILT WITH CARE — 2025/26</span>
-        <div class="footer-links"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="https://www.are.na/" target="_blank" rel="noreferrer">ARE.NA ↗</a><a href="https://www.awwwards.com/" target="_blank" rel="noreferrer">AWWWARDS ↗</a></div>
+        <a class="footer-brand" href="#home">柔<span>®</span></a><span class="footer-note">DESIGNED WITH
+          CURIOSITY<br>BUILT WITH CARE — 2025/26</span>
+        <div class="footer-links"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM
+            ↗</a><a href="https://www.are.na/" target="_blank" rel="noreferrer">ARE.NA ↗</a><a
+            href="https://www.awwwards.com/" target="_blank" rel="noreferrer">AWWWARDS ↗</a></div>
         <span class="footer-note">THE END IS ANOTHER BEGINNING</span>
       </footer>
     </section>
   </main>
 
-  <div class="modal" id="contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="contact-modal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="modal-title">
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-panel">
       <button class="modal-close" type="button" aria-label="关闭联系表单" data-close-modal>×</button>
@@ -208,13 +257,17 @@
       <h2 id="modal-title">SEND A<br><em>SIGNAL.</em></h2>
       <p class="modal-intro">告诉我你正在想什么。<br>我会尽快回复这份来自你的信号。</p>
       <form class="contact-form">
-        <label><span>YOUR NAME</span><input name="name" type="text" placeholder=" " autocomplete="name" required></label>
-        <label><span>EMAIL ADDRESS</span><input name="email" type="email" placeholder=" " autocomplete="email" required></label>
-        <label><span>WHAT'S ON YOUR MIND?</span><textarea name="message" rows="2" placeholder=" " required></textarea></label>
+        <label><span>YOUR NAME</span><input name="name" type="text" placeholder=" " autocomplete="name"
+            required></label>
+        <label><span>EMAIL ADDRESS</span><input name="email" type="email" placeholder=" " autocomplete="email"
+            required></label>
+        <label><span>WHAT'S ON YOUR MIND?</span><textarea name="message" rows="2" placeholder=" "
+            required></textarea></label>
         <button class="form-submit" type="submit"><span>PREPARE MESSAGE</span><i>↗</i></button>
         <p class="form-status" role="status">前端作品集示例：表单已校验。接入邮件服务后即可实际收件。</p>
       </form>
     </div>
   </div>
 </body>
+
 </html>

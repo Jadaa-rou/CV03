@@ -64,7 +64,7 @@ function renderBiography() {
     frame.dataset.frame = String(index);
     frame.append(createElement("span", "frame-index", `${String(index + 1).padStart(3, "0")} / ${item.label}`));
     const heading = createElement("h3");
-    heading.dataset.scrollReveal = "";
+    heading.dataset.typewriter = "";
     heading.append(item.title.slice(0, -1), createElement("span", "", item.title.slice(-1)));
     const paragraph = createElement("p", "", item.body);
     paragraph.dataset.scrollReveal = "";
@@ -140,7 +140,7 @@ function createProjectSection(project, index) {
     createElement("span", "", project.subtitle)
   );
   const heading = createElement("h2");
-  heading.dataset.scrollReveal = "";
+  heading.dataset.typewriter = "";
   (project.titleParts || [project.title]).forEach((part, partIndex) => {
     if (partIndex) heading.append(" ");
     const word = createElement("span", "project-title-word", part);
