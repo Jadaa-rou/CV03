@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#352a28">
-  <meta name="description" content="柔的个人作品集 — 数字艺术、交互体验与创意开发。">
-  <title>柔 — Digital Artist & Creative Developer</title>
+  <meta name="description" content="JADA ELSEWHERE — an independent digital environment for creative experiments and selected work.">
+  <title>JADA ELSEWHERE — Digital Environment</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="circular-loader.css">
   <link rel="stylesheet" href="components/DiscoverCursor/DiscoverCursor.css">
@@ -15,9 +15,18 @@
   <script src="circular-loader.js" defer></script>
   <script src="components/DiscoverCursor/DiscoverCursor.js" defer></script>
   <script src="components/PreloaderStars/PreloaderStars.js" defer></script>
-  <script src="script.js" defer></script>
+  <script type="module" src="script.js"></script>
   <script src="preloader.js" defer></script>
   <script src="components/HudFrame/HudFrame.js" defer></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="components/HeroScene/HeroScene.js"></script>
 </head>
 <body class="is-loading">
   <hud-frame aria-hidden="true"></hud-frame>
@@ -75,10 +84,7 @@
       <div class="menu-links">
         <a class="menu-link" href="#home" data-preview="home"><span class="menu-number"><i>00</i></span><span>首页</span><span class="menu-link-en">HOME</span></a>
         <a class="menu-link" href="#mission" data-preview="about"><span class="menu-number"><i>01</i></span><span>关于我</span><span class="menu-link-en">ABOUT ME</span></a>
-        <a class="menu-link" href="#project-01" data-preview="work"><span class="menu-number"><i>02</i></span><span>契 COVENANTER</span><span class="menu-link-en">PROJECT 01</span></a>
-        <a class="menu-link" href="#project-02" data-preview="work"><span class="menu-number"><i>03</i></span><span>SELF AMUSEMENT</span><span class="menu-link-en">PROJECT 02</span></a>
-        <a class="menu-link" href="#project-03" data-preview="work"><span class="menu-number"><i>04</i></span><span>BOUNDLESS WEB</span><span class="menu-link-en">PROJECT 03</span></a>
-        <a class="menu-link" href="#project-04" data-preview="work"><span class="menu-number"><i>05</i></span><span>BOUNDLESS INSTALLATION</span><span class="menu-link-en">PROJECT 04</span></a>
+        <div id="project-menu-links" class="menu-project-links"></div>
         <a class="menu-link" href="#past-drop" data-preview="about"><span class="menu-number"><i>06</i></span><span>FIELD NOTES</span><span class="menu-link-en">ARCHIVE</span></a>
         <a class="menu-link" href="#contact" data-preview="contact"><span class="menu-number"><i>↗</i></span><span>联系</span><span class="menu-link-en">CONTACT</span></a>
       </div>
@@ -92,145 +98,71 @@
 
   <main>
     <section class="hero section-dark" id="home" data-section="00 / HOME">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <canvas class="hero-ripple-canvas" id="hero-ripple" aria-hidden="true"></canvas>
-      <div class="hero-copy">
-        <p class="eyebrow"><span>PORTFOLIO — 2025/26</span><span>DESIGN × TECHNOLOGY</span></p>
-        <h1 data-scroll-reveal>MAKE<br><span class="hero-outline">ROOM</span><span class="hero-period">.</span><br>FOR <em>WONDER</em></h1>
-        <div class="hero-bottom">
-          <p data-scroll-reveal>你好，我是柔。<br>在设计、代码与想象之间，创造值得停留的数字体验。</p>
-          <a class="round-link" href="#mission" aria-label="向下浏览作品集"><span>SCROLL<br>TO EXPLORE</span><i>↓</i></a>
-          <span class="hero-index">G_001<br>INTERACTIVE PORTFOLIO</span>
+      <div class="hero-backdrop" aria-hidden="true">
+        <canvas class="hero-ripple-canvas" id="hero-ripple" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-color-wash" aria-hidden="true"></div>
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="hero-marquee-track">
+          <div class="hero-marquee-group"><span>JADA ELSEWHERE</span><i>—</i></div>
+          <div class="hero-marquee-group"><span>JADA ELSEWHERE</span><i>—</i></div>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="hero-sphere"><div class="sphere-highlight"></div><div class="sphere-line"></div></div>
-        <div class="hero-cross cross-one">+</div><div class="hero-cross cross-two">+</div>
-        <span class="art-label art-label-top">FIG. 01 — LIMINAL OBJECT</span>
-        <span class="art-label art-label-bottom">36°04' / 120°22'</span>
+      <canvas class="hero-particles" id="hero-particles" aria-hidden="true"></canvas>
+      <div class="hero-model-stage" role="img" aria-label="Interactive 3D model">
+        <canvas class="hero-model-canvas" id="hero-model" aria-hidden="true"></canvas>
+        <p class="hero-model-status" id="hero-model-status" role="status" aria-live="polite">LOADING SPECIMEN / 3D</p>
       </div>
-      <div class="hero-side-note">A PERSONAL ARCHIVE OF<br>THOUGHTS & EXPERIMENTS</div>
+      <div class="hero-ui">
+        <p class="hero-coordinate hero-coordinate-top">JADA<br> DIGITAL ENVIRONMENT</p>
+        <div class="hero-intro">
+          <span>01 / EXPLORE</span>
+          <p>CREATIVE SPECIMENS<br>FROM ELSEWHERE</p>
+        </div>
+        <a class="hero-scroll" href="#mission" aria-label="向下浏览作品集">SCROLL TO EXPLORE <i>↓</i></a>
+        <p class="hero-coordinate hero-coordinate-bottom">FIELD RECORD<br>31°13′N / 121°28′E</p>
+      </div>
       <div class="section-indicator"><span class="indicator-line"></span><span id="section-indicator">HOME</span><span>00 — 06</span></div>
     </section>
 
     <section class="mission section-dark" id="mission" data-section="01 / ABOUT ME">
-      <div class="mission-top"><p class="eyebrow"><span>01 / ABOUT ME</span><span>DESIGNER — DEVELOPER — DAYDREAMER</span></p></div>
       <div class="mission-layout">
-        <div class="mission-visual">
-          <div class="mission-visual-grid"></div>
-          <div class="mission-object" id="mission-object"><div class="mission-object-core"></div><div class="mission-object-ring"></div><span class="mission-object-cross">+</span></div>
-          <span class="mission-coordinate">L_001 : FORM / MATTER</span>
+        <nav class="about-directory" aria-label="作品目录">
+          <p class="about-directory-heading"><span>01 / PROJECT INDEX</span><span>SELECTED WORKS</span></p>
+          <ol class="about-project-list" id="about-project-list"></ol>
+          <p class="about-directory-note"><span>ARCHIVE / 2025—26</span><span>04 RECORDS</span></p>
+        </nav>
+
+        <div class="mission-visual" data-frame="0">
+          <div class="mission-visual-grid" aria-hidden="true"></div>
+          <span class="mission-coordinate">VISUAL FILE / JADA</span>
+          <div class="about-photo-frame">
+            <img class="about-photo-image" data-about-photo alt="" loading="lazy" decoding="async">
+          </div>
           <span class="mission-number" id="mission-number">001</span>
-          <span class="mission-spline-label">A STUDY OF<br>SOFT SYSTEMS</span>
+          <span class="mission-spline-label">PERSONAL<br>RECORD / 001</span>
         </div>
+
         <div class="mission-content">
-          <div class="mission-intro"><span class="eyebrow">MY PRACTICE</span><h2 data-scroll-reveal>CURIOUS<br>BY <em>NATURE.</em></h2></div>
-          <div class="mission-frames">
-            <article class="mission-frame active" data-frame="0">
-              <span class="frame-index">001 / OBSERVE</span>
-              <h3 data-scroll-reveal>从好奇开始<span>。</span></h3>
-              <p data-scroll-reveal>我喜欢追问熟悉事物背后的陌生一面。一个问题、一束光，或一种尚未命名的情绪，都可能成为创作的起点。</p>
-            </article>
-            <article class="mission-frame" data-frame="1">
-              <span class="frame-index">002 / IMAGINE</span>
-              <h3 data-scroll-reveal>让想象有形<span>。</span></h3>
-              <p data-scroll-reveal>我在视觉设计与创意技术之间工作，把抽象概念转译为可感知、可探索、也值得被记住的体验。</p>
-            </article>
-            <article class="mission-frame" data-frame="2">
-              <span class="frame-index">003 / CONNECT</span>
-              <h3 data-scroll-reveal>为连接留白<span>。</span></h3>
-              <p data-scroll-reveal>好的数字体验不是更多，而是恰到好处。期待与愿意一起探索未知的人，创造一点新的可能。</p>
-            </article>
+          <div class="mission-intro">
+            <span class="about-profile-index">02 / PROFILE</span>
+            <h2 data-scroll-reveal>JADA</h2>
+            <p class="about-profile-role">DIGITAL MEDIA ART — ART &amp; TECHNOLOGY</p>
           </div>
-          <div class="mission-progress"><span class="mission-progress-bar"><i id="mission-progress-fill"></i></span><span id="mission-progress-label">01 / 03</span></div>
+          <div class="about-practice-label"><span>CREATIVE PRACTICE</span><span>01 — 03</span></div>
+          <div class="mission-frames"></div>
+          <div class="mission-progress">
+            <span class="mission-progress-bar"><i id="mission-progress-fill"></i></span>
+            <span id="mission-progress-label">01 / 03</span>
+          </div>
         </div>
       </div>
+
+      <h1 class="about-display-title">ABOUT ME</h1>
+      <div class="about-footer"><span>PERSONAL ARCHIVE / 001</span><span>PORTRAIT / FILE 001</span><span>JADA ELSEWHERE</span></div>
     </section>
 
-    <section class="project-chapter" id="project-01" data-section="02 / COVENANTER" data-theme="covenanter">
-      <div class="project-chapter-inner">
-        <header class="project-chapter-heading">
-          <p class="eyebrow"><span>02 / PROJECT 01</span><span>PROCESSING × AFTER EFFECTS</span></p>
-          <h2 data-scroll-reveal>契 COVENANTER<sup>01</sup></h2>
-        </header>
-        <div class="project-chapter-layout">
-          <div class="project-chapter-copy">
-            <span class="project-chapter-code">G_001 / 2025</span>
-            <p class="project-chapter-placeholder">作品简介预留位置。<br>在这里补充对作品概念与观看方式的简短介绍。</p>
-            <a class="project-detail-link" href="projects/01-covenanter.html"><span>进入作品详情</span><i aria-hidden="true">↗</i></a>
-          </div>
-          <figure class="project-chapter-player">
-            <video src="assets/videos/project-01.mp4" poster="assets/projects/project-01.jpg" controls playsinline preload="none" aria-label="契 COVENANTER 作品视频"></video>
-            <figcaption><span>FIG. 01 — COVENANTER</span><span>PROCESSING × AE</span></figcaption>
-          </figure>
-        </div>
-        <span class="project-chapter-index" aria-hidden="true">02 — 05</span>
-      </div>
-    </section>
-
-    <section class="project-chapter" id="project-02" data-section="03 / SELF AMUSEMENT" data-theme="amusement">
-      <div class="project-chapter-inner">
-        <header class="project-chapter-heading">
-          <p class="eyebrow"><span>03 / PROJECT 02</span><span>TOUCHDESIGNER × PREMIERE</span></p>
-          <h2 data-scroll-reveal>SELF AMUSEMENT PARK<sup>02</sup></h2>
-        </header>
-        <div class="project-chapter-layout">
-          <div class="project-chapter-copy">
-            <span class="project-chapter-code">G_002 / 2025</span>
-            <p class="project-chapter-placeholder">作品简介预留位置。<br>在这里补充对作品概念与观看方式的简短介绍。</p>
-            <a class="project-detail-link" href="projects/02-self-amusement-park.html"><span>进入作品详情</span><i aria-hidden="true">↗</i></a>
-          </div>
-          <figure class="project-chapter-player">
-            <video src="assets/videos/project-02.mp4" poster="assets/projects/project-02.jpg" controls playsinline preload="none" aria-label="Self Amusement Park 作品视频"></video>
-            <figcaption><span>FIG. 02 — SELF AMUSEMENT PARK</span><span>TOUCHDESIGNER × PREMIERE</span></figcaption>
-          </figure>
-        </div>
-        <span class="project-chapter-index" aria-hidden="true">03 — 05</span>
-      </div>
-    </section>
-
-    <section class="project-chapter" id="project-03" data-section="04 / BOUNDLESS CRADLE WEB" data-theme="cradle-web">
-      <div class="project-chapter-inner">
-        <header class="project-chapter-heading">
-          <p class="eyebrow"><span>04 / PROJECT 03</span><span>WEB EXPERIENCE</span></p>
-          <h2 data-scroll-reveal><span class="project-title-word">BOUNDLESS</span> <span class="project-title-word">CRADLE</span><sup>03</sup></h2>
-        </header>
-        <div class="project-chapter-layout">
-          <div class="project-chapter-copy">
-            <span class="project-chapter-code">G_003 / WEB</span>
-            <p class="project-chapter-placeholder">作品简介预留位置。<br>在这里补充对作品概念与观看方式的简短介绍。</p>
-            <a class="project-detail-link" href="projects/03-boundless-cradle-web.html"><span>进入作品详情</span><i aria-hidden="true">↗</i></a>
-          </div>
-          <figure class="project-chapter-player">
-            <video src="assets/videos/project-03.mp4" poster="assets/projects/project-03.jpg" controls playsinline preload="none" aria-label="Boundless Cradle 网页体验作品视频"></video>
-            <figcaption><span>FIG. 03 — BOUNDLESS CRADLE / WEB</span><span>WEB EXPERIENCE</span></figcaption>
-          </figure>
-        </div>
-        <span class="project-chapter-index" aria-hidden="true">04 — 05</span>
-      </div>
-    </section>
-
-    <section class="project-chapter" id="project-04" data-section="05 / BOUNDLESS CRADLE INSTALLATION" data-theme="cradle-installation">
-      <div class="project-chapter-inner">
-        <header class="project-chapter-heading">
-          <p class="eyebrow"><span>05 / PROJECT 04</span><span>INSTALLATION FILM</span></p>
-          <h2 data-scroll-reveal><span class="project-title-word">BOUNDLESS</span> <span class="project-title-word">CRADLE</span><sup>04</sup></h2>
-        </header>
-        <div class="project-chapter-layout">
-          <div class="project-chapter-copy">
-            <span class="project-chapter-code">G_004 / INSTALLATION</span>
-            <p class="project-chapter-placeholder">作品简介预留位置。<br>在这里补充对作品概念与观看方式的简短介绍。</p>
-            <a class="project-detail-link" href="projects/04-boundless-cradle-installation.html"><span>进入作品详情</span><i aria-hidden="true">↗</i></a>
-          </div>
-          <figure class="project-chapter-player">
-            <video src="assets/videos/project-04.mp4" poster="assets/projects/project-04.jpg" controls playsinline preload="none" aria-label="Boundless Cradle 装置影像作品视频"></video>
-            <figcaption><span>FIG. 04 — BOUNDLESS CRADLE</span><span>INSTALLATION FILM</span></figcaption>
-          </figure>
-        </div>
-        <span class="project-chapter-index" aria-hidden="true">05 — 05</span>
-      </div>
-    </section>
+    <div id="project-chapters" aria-label="精选作品"></div>
 
     <section class="past-drop section-dark" id="past-drop" data-section="06 / FIELD NOTES">
       <div class="past-heading"><p class="eyebrow"><span>06 / FIELD NOTES</span><span>FRAGMENTS FROM THE PROCESS</span></p><h2 data-scroll-reveal>PAST—<em>DROP</em><span> VOL. 01</span></h2><p data-scroll-reveal>灵感碎片，生长中的形状，以及一些路过的风景。</p></div>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e4d1c8">
+  <meta name="description" content="JADA ELSEWHERE — selected creative work.">
+  <title>作品详情 — JADA ELSEWHERE</title>
+  <link rel="stylesheet" href="project-pages.css">
+  <link rel="stylesheet" href="../components/HudFrame/HudFrame.css">
+  <script src="../components/HudFrame/HudFrame.js" defer></script>
+  <script type="module">
+    import { renderProjectPage } from "../components/Portfolio/PortfolioContent.js";
+    renderProjectPage();
+  </script>
+</head>
+<body>
+  <hud-frame aria-hidden="true"></hud-frame>
+  <div class="project-shell">
+    <header class="project-header">
+      <a class="project-brand" href="../index.html" aria-label="返回首页">
+        <span class="project-brand-mark">柔<sup>®</sup></span>
+        <span class="project-brand-caption">INDEPENDENT<br>CREATIVE STUDIO</span>
+      </a>
+      <a class="project-back" href="../index.html">← 返回作品集</a>
+    </header>
+    <main class="project-main"></main>
+    <footer class="project-footer">
+      <span>柔 / INDEPENDENT CREATIVE STUDIO</span>
+      <a class="project-next" href="../index.html">NEXT PROJECT ↗</a>
+    </footer>
+  </div>
+</body>
+</html>

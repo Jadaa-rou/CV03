@@ -1,57 +1,7 @@
-const projects = [
-  {
-    title: "契 COVENANTER",
-    subtitle: "PROCESSING × AFTER EFFECTS",
-    description: "以颗粒影像、书写字形与深红色画面构成的实验作品，探索「契」的视觉张力与时间质感。",
-    tag: "— 01",
-    theme: "covenanter",
-    video: "assets/videos/project-01.mp4",
-    poster: "assets/projects/project-01.jpg",
-    coordinate: "C—01\nCOVENANTER",
-    figure: "FIG. 01 — COVENANTER",
-    displayMeta: "G_001 · PROCESSING × AE",
-    palette: { surface: "#e6a49d", accent: "#6d3530", card: "#d9918a" }
-  },
-  {
-    title: "SELF AMUSEMENT PARK",
-    subtitle: "TOUCHDESIGNER × PREMIERE",
-    description: "以镜面、灰度景观与暖色道具构成的实验影像，在现实场景与个人观看之间搭建一座游乐场。",
-    tag: "— 02",
-    theme: "amusement",
-    video: "assets/videos/project-02.mp4",
-    poster: "assets/projects/project-02.jpg",
-    coordinate: "S—02\nSELF AMUSEMENT",
-    figure: "FIG. 02 — SELF AMUSEMENT PARK",
-    displayMeta: "G_002 · EXPERIMENTAL FILM",
-    palette: { surface: "#ddba64", accent: "#5d4418", card: "#c5a048" }
-  },
-  {
-    title: "BOUNDLESS CRADLE / WEB",
-    subtitle: "BOUNDLESS CRADLE / WEB EXPERIENCE",
-    description: "《无界摇篮》的网页体验演示，以轻雾般的界面、细线结构与冷青色调呈现作品的数字空间。",
-    tag: "— 03",
-    theme: "cradle-web",
-    video: "assets/videos/project-03.mp4",
-    poster: "assets/projects/project-03.jpg",
-    coordinate: "B—03\nWEB EXPERIENCE",
-    figure: "FIG. 03 — BOUNDLESS CRADLE / WEB",
-    displayMeta: "G_003 · WEB EXPERIENCE",
-    palette: { surface: "#82c4bd", accent: "#215653", card: "#5eaca5" }
-  },
-  {
-    title: "BOUNDLESS CRADLE / INSTALLATION",
-    subtitle: "BOUNDLESS CRADLE / INSTALLATION FILM",
-    description: "《无界摇篮》空间影像，以红色管状结构环绕身体，营造包裹、漂浮而带有亲密感的装置空间。",
-    tag: "— 04",
-    theme: "cradle-installation",
-    video: "assets/videos/project-04.mp4",
-    poster: "assets/projects/project-04.jpg",
-    coordinate: "B—04\nINSTALLATION FILM",
-    figure: "FIG. 04 — BOUNDLESS CRADLE",
-    displayMeta: "G_004 · INSTALLATION FILM",
-    palette: { surface: "#dc91a8", accent: "#6c2e41", card: "#c6748c" }
-  }
-];
+import { projects } from "./data/portfolio.js";
+import { renderPortfolioHome } from "./components/Portfolio/PortfolioContent.js";
+
+renderPortfolioHome();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealObserver = "IntersectionObserver" in window
@@ -243,7 +193,7 @@ function setMissionFrame(index) {
   const number = String(index + 1).padStart(3, "0");
   scrambleText(missionNumber, number);
   missionFill.style.width = `${((index + 1) / missionFrames.length) * 100}%`;
-  missionLabel.textContent = `${String(index + 1).padStart(2, "0")} / 03`;
+  missionLabel.textContent = `${String(index + 1).padStart(2, "0")} / ${String(missionFrames.length).padStart(2, "0")}`;
 }
 
 const dropTrack = document.querySelector("#drop-track");
@@ -251,6 +201,7 @@ const sections = [...document.querySelectorAll("[data-section]")];
 const projectSections = sections.filter((section) => projects.some((project) => project.theme === section.dataset.theme));
 const projectSectionSet = new Set(projectSections);
 const indicator = document.querySelector("#section-indicator");
+const aboutSurface = getComputedStyle(document.documentElement).getPropertyValue("--about-surface").trim();
 let currentSection = "";
 let scrollScheduled = false;
 
@@ -268,7 +219,7 @@ function mixColors(from, to, progress) {
 function sectionBaseColor(section) {
   const project = projects.find((item) => item.theme === section.dataset.theme);
   if (project) return project.palette.surface;
-  if (section.id === "mission") return "#2a211f";
+  if (section.id === "mission") return aboutSurface;
   if (section.id === "past-drop") return "#352a28";
   return "#352a28";
 }
@@ -279,7 +230,12 @@ function projectSurfaceAtReadingPosition() {
     center: window.scrollY + section.getBoundingClientRect().top + section.offsetHeight / 2,
     color: sectionBaseColor(section)
   }));
-  if (readingPosition <= chapters[0].center) return chapters[0].color;
+  if (readingPosition <= chapters[0].center) {
+    const aboutCenter = window.scrollY + missionSection.getBoundingClientRect().top + missionSection.offsetHeight / 2;
+    const progress = Math.max(0, Math.min(1, (readingPosition - aboutCenter) / (chapters[0].center - aboutCenter)));
+    const easedProgress = progress * progress * (3 - 2 * progress);
+    return mixColors(aboutSurface, chapters[0].color, easedProgress);
+  }
 
   for (let index = 0; index < chapters.length - 1; index += 1) {
     const current = chapters[index];
@@ -315,65 +271,6 @@ function updateSectionTransitions() {
     section.style.setProperty("--section-surface", surface);
     section.style.setProperty("--section-foreground", isLightSurface ? "#352a28" : "#ede4d9");
     section.style.setProperty("--section-muted", isLightSurface ? "#625754" : "#b5a89c");
-  });
-}
-
-function initializeHeroRipple() {
-  const canvas = document.querySelector("#hero-ripple");
-  if (!canvas) return;
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  const hero = document.querySelector("#home");
-  const ripples = [];
-  let frame = 0;
-  let lastRippleAt = 0;
-  let width = 0;
-  let height = 0;
-
-  function resize() {
-    const bounds = hero.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = bounds.width;
-    height = bounds.height;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  }
-
-  function draw(now) {
-    context.clearRect(0, 0, width, height);
-    for (let index = ripples.length - 1; index >= 0; index -= 1) {
-      const ripple = ripples[index];
-      const progress = (now - ripple.startedAt) / 2600;
-      if (progress >= 1) {
-        ripples.splice(index, 1);
-        continue;
-      }
-      const radius = 16 + progress * Math.max(width, height) * 0.36;
-      for (let ring = 0; ring < 3; ring += 1) {
-        context.beginPath();
-        context.ellipse(ripple.x, ripple.y, radius + ring * 13, (radius + ring * 13) * 0.63, 0, 0, Math.PI * 2);
-        context.strokeStyle = `rgba(217, 171, 197, ${(1 - progress) * (0.23 - ring * 0.045)})`;
-        context.lineWidth = 1;
-        context.stroke();
-      }
-    }
-    if (ripples.length) {
-      frame = requestAnimationFrame(draw);
-    } else {
-      frame = 0;
-    }
-  }
-
-  resize();
-  window.addEventListener("resize", resize, { passive: true });
-  hero.addEventListener("pointermove", (event) => {
-    if (reducedMotion || event.pointerType !== "mouse" || performance.now() - lastRippleAt < 220) return;
-    const bounds = hero.getBoundingClientRect();
-    ripples.push({ x: event.clientX - bounds.left, y: event.clientY - bounds.top, startedAt: performance.now() });
-    if (ripples.length > 4) ripples.shift();
-    lastRippleAt = performance.now();
-    if (!frame) frame = requestAnimationFrame(draw);
   });
 }
 
@@ -476,6 +373,8 @@ function updateScrollEffects() {
   const missionProgress = Math.max(0, Math.min(0.999, (window.innerHeight - missionRect.top) / (window.innerHeight + missionRect.height)));
   setMissionFrame(Math.floor(missionProgress * missionFrames.length));
   updateSectionTransitions();
+  const homeRect = document.querySelector("#home").getBoundingClientRect();
+  document.body.classList.toggle("is-home-immersive", homeRect.bottom > window.innerHeight * 0.52 && homeRect.top < window.innerHeight * 0.48);
   scrollScheduled = false;
 }
 
@@ -487,7 +386,6 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 window.addEventListener("resize", updateScrollEffects);
 updateScrollEffects();
-initializeHeroRipple();
 initializeFutureWave();
 
 if ("IntersectionObserver" in window) {

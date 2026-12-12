@@ -1,0 +1,274 @@
+import { profile, projects } from "../../data/portfolio.js";
+
+function createElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function detailUrl(slug) {
+  return `projects/detail.html?slug=${encodeURIComponent(slug)}`;
+}
+
+function renderMenuProjects() {
+  const menu = document.querySelector("#project-menu-links");
+  if (!menu) return;
+
+  projects.forEach((project, index) => {
+    const link = createElement("a", "menu-link");
+    link.href = `#${project.id}`;
+    link.dataset.preview = "work";
+
+    const number = createElement("span", "menu-number");
+    number.append(createElement("i", "", String(index + 2).padStart(2, "0")));
+    link.append(number, createElement("span", "", project.menuTitle));
+    link.append(createElement("span", "menu-link-en", `PROJECT ${String(index + 1).padStart(2, "0")}`));
+    menu.append(link);
+  });
+}
+
+function renderAboutDirectory() {
+  const list = document.querySelector("#about-project-list");
+  if (!list) return;
+
+  const archivedSlugs = new Set(profile.archive.map((item) => item.slug).filter(Boolean));
+  const directoryEntries = [
+    ...profile.archive,
+    ...projects
+      .filter((project) => project.includeInDirectory !== false && !archivedSlugs.has(project.slug))
+      .map((project) => ({ title: project.title, year: project.year, slug: project.slug }))
+  ];
+
+  directoryEntries.forEach((item, index) => {
+    const listItem = createElement("li");
+    const entry = item.slug ? createElement("a", "about-project-link") : createElement("div", "about-project-entry");
+    if (item.slug) entry.href = detailUrl(item.slug);
+    entry.append(createElement("span", "about-project-number", String(index + 1).padStart(2, "0")));
+    entry.append(createElement("span", "about-project-name", item.title));
+    entry.append(createElement("span", "about-project-meta", item.slug ? `${item.year} ↗` : item.year));
+    listItem.append(entry);
+    list.append(listItem);
+  });
+
+  const recordCount = document.querySelector(".about-directory-note span:last-child");
+  if (recordCount) recordCount.textContent = `${String(directoryEntries.length).padStart(2, "0")} RECORDS`;
+}
+
+function renderBiography() {
+  const frames = document.querySelector(".mission-frames");
+  if (!frames) return;
+
+  profile.biography.forEach((item, index) => {
+    const frame = createElement("article", `mission-frame${index === 0 ? " active" : ""}`);
+    frame.dataset.frame = String(index);
+    frame.append(createElement("span", "frame-index", `${String(index + 1).padStart(3, "0")} / ${item.label}`));
+    const heading = createElement("h3");
+    heading.dataset.scrollReveal = "";
+    heading.append(item.title.slice(0, -1), createElement("span", "", item.title.slice(-1)));
+    const paragraph = createElement("p", "", item.body);
+    paragraph.dataset.scrollReveal = "";
+    frame.append(heading, paragraph);
+    frames.append(frame);
+  });
+
+  const progressLabel = document.querySelector("#mission-progress-label");
+  const practiceCount = document.querySelector(".about-practice-label span:last-child");
+  if (progressLabel) progressLabel.textContent = `01 / ${String(profile.biography.length).padStart(2, "0")}`;
+  if (practiceCount) practiceCount.textContent = `01 — ${String(profile.biography.length).padStart(2, "0")}`;
+}
+
+function initializeAboutPhotoParallax() {
+  const section = document.querySelector("#mission");
+  const photo = document.querySelector(".about-photo-frame");
+  if (!section || !photo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const motion = { x: 0, y: 0, targetX: 0, targetY: 0, frame: 0 };
+  const maxX = 8;
+  const maxY = 6;
+
+  function animate() {
+    motion.frame = 0;
+    motion.x += (motion.targetX - motion.x) * 0.12;
+    motion.y += (motion.targetY - motion.y) * 0.12;
+    photo.style.setProperty("--photo-pointer-x", `${motion.x}px`);
+    photo.style.setProperty("--photo-pointer-y", `${motion.y}px`);
+
+    if (Math.abs(motion.targetX - motion.x) > 0.1 || Math.abs(motion.targetY - motion.y) > 0.1) {
+      motion.frame = window.requestAnimationFrame(animate);
+      return;
+    }
+
+    motion.x = motion.targetX;
+    motion.y = motion.targetY;
+    photo.style.setProperty("--photo-pointer-x", `${motion.x}px`);
+    photo.style.setProperty("--photo-pointer-y", `${motion.y}px`);
+  }
+
+  function scheduleAnimation() {
+    if (!motion.frame) motion.frame = window.requestAnimationFrame(animate);
+  }
+
+  section.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = section.getBoundingClientRect();
+    const normalizedX = Math.max(-1, Math.min(1, (event.clientX - (bounds.left + bounds.width / 2)) / (bounds.width / 2)));
+    const normalizedY = Math.max(-1, Math.min(1, (event.clientY - (bounds.top + bounds.height / 2)) / (bounds.height / 2)));
+    motion.targetX = normalizedX * maxX;
+    motion.targetY = normalizedY * maxY;
+    scheduleAnimation();
+  }, { passive: true });
+
+  section.addEventListener("pointerleave", () => {
+    motion.targetX = 0;
+    motion.targetY = 0;
+    scheduleAnimation();
+  }, { passive: true });
+}
+
+function createProjectSection(project, index) {
+  const section = createElement("section", "project-chapter");
+  section.id = project.id;
+  section.dataset.section = `${String(index + 2).padStart(2, "0")} / ${project.menuTitle}`;
+  section.dataset.theme = project.theme;
+
+  const inner = createElement("div", "project-chapter-inner");
+  const header = createElement("header", "project-chapter-heading");
+  const eyebrow = createElement("p", "eyebrow");
+  eyebrow.append(
+    createElement("span", "", `${String(index + 2).padStart(2, "0")} / PROJECT ${String(index + 1).padStart(2, "0")}`),
+    createElement("span", "", project.subtitle)
+  );
+  const heading = createElement("h2");
+  heading.dataset.scrollReveal = "";
+  (project.titleParts || [project.title]).forEach((part, partIndex) => {
+    if (partIndex) heading.append(" ");
+    const word = createElement("span", "project-title-word", part);
+    heading.append(word);
+  });
+  heading.append(createElement("sup", "", String(index + 1).padStart(2, "0")));
+  header.append(eyebrow, heading);
+
+  const layout = createElement("div", "project-chapter-layout");
+  const copy = createElement("div", "project-chapter-copy");
+  copy.append(createElement("span", "project-chapter-code", `${project.code} / ${project.year}`));
+  copy.append(createElement("p", "project-chapter-placeholder", project.description));
+  const link = createElement("a", "project-detail-link");
+  link.href = detailUrl(project.slug);
+  link.append(createElement("span", "", "进入作品详情"), createElement("i", "", "↗"));
+  copy.append(link);
+
+  const figure = createElement("figure", "project-chapter-player");
+  const video = createElement("video");
+  video.src = project.video;
+  video.poster = project.poster;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "none";
+  video.setAttribute("aria-label", `${project.title}作品视频`);
+  const caption = createElement("figcaption");
+  caption.append(createElement("span", "", project.figure), createElement("span", "", project.subtitle));
+  figure.append(video, caption);
+
+  layout.append(copy, figure);
+  inner.append(header, layout, createElement("span", "project-chapter-index", `${String(index + 2).padStart(2, "0")} — ${String(projects.length + 2).padStart(2, "0")}`));
+  section.append(inner);
+  return section;
+}
+
+function renderProjectChapters() {
+  const container = document.querySelector("#project-chapters");
+  if (!container) return;
+  projects.forEach((project, index) => container.append(createProjectSection(project, index)));
+}
+
+function updateSectionCounters() {
+  const total = String(projects.length + 2).padStart(2, "0");
+  const indicatorCount = document.querySelector(".section-indicator span:last-child");
+  const fieldNotesEyebrow = document.querySelector("#past-drop .past-heading .eyebrow span:first-child");
+  const fieldNotesFooter = document.querySelector("#past-drop .drop-footer span:last-child");
+  const fieldNotesMenuNumber = document.querySelector('[href="#past-drop"] .menu-number i');
+
+  if (indicatorCount) indicatorCount.textContent = `00 — ${total}`;
+  if (fieldNotesEyebrow) fieldNotesEyebrow.textContent = `${total} / FIELD NOTES`;
+  if (fieldNotesFooter) fieldNotesFooter.textContent = `${total} / ${total} — STILL IN PROGRESS`;
+  if (fieldNotesMenuNumber) fieldNotesMenuNumber.textContent = total;
+}
+
+export function renderPortfolioHome() {
+  renderMenuProjects();
+  renderAboutDirectory();
+  renderBiography();
+  renderProjectChapters();
+  updateSectionCounters();
+
+  const aboutName = document.querySelector(".mission-intro h2");
+  const aboutRole = document.querySelector(".about-profile-role");
+  const aboutHeading = document.querySelector(".about-display-title");
+  const aboutPhoto = document.querySelector("[data-about-photo]");
+  const heroTitles = document.querySelectorAll(".hero-marquee-group span");
+  if (aboutName) aboutName.textContent = profile.name;
+  if (aboutRole) aboutRole.textContent = profile.identity;
+  if (aboutHeading) aboutHeading.textContent = profile.aboutHeading;
+  if (aboutPhoto) {
+    aboutPhoto.src = profile.photo;
+    aboutPhoto.alt = `${profile.name} portrait`;
+  }
+  heroTitles.forEach((element) => { element.textContent = profile.title; });
+  initializeAboutPhotoParallax();
+}
+
+function renderProjectDetail(project) {
+  document.body.dataset.project = project.theme;
+  document.title = `${project.title} — JADA ELSEWHERE`;
+  const header = document.querySelector(".project-header");
+  const main = document.querySelector(".project-main");
+  const footer = document.querySelector(".project-footer");
+
+  const back = header.querySelector(".project-back");
+  back.href = `../index.html#${project.id}`;
+
+  const copy = createElement("section", "project-copy");
+  copy.setAttribute("aria-labelledby", "project-title");
+  copy.append(createElement("p", "project-eyebrow", `PROJECT ${project.code.slice(-2)} / ${project.subtitle}`));
+  const title = createElement("h1", "project-title", project.title);
+  title.id = "project-title";
+  copy.append(title, createElement("span", "project-subtitle", project.detailSubtitle || project.subtitle));
+  copy.append(createElement("p", "project-description", project.description));
+  const meta = createElement("div", "project-meta");
+  [project.code, project.category, project.year].forEach((value) => meta.append(createElement("span", "", value)));
+  copy.append(meta);
+
+  const figure = createElement("figure", "project-player");
+  const video = createElement("video", "project-video");
+  video.src = `../${project.video}`;
+  video.poster = `../${project.poster}`;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+  video.setAttribute("aria-label", `${project.title}作品视频`);
+  const caption = createElement("figcaption");
+  caption.append(createElement("span", "", project.figure), createElement("span", "", project.subtitle));
+  figure.append(video, caption);
+  main.append(copy, figure);
+
+  const currentIndex = projects.indexOf(project);
+  const nextProject = projects[(currentIndex + 1) % projects.length];
+  const nextLink = footer.querySelector(".project-next");
+  nextLink.href = `../${detailUrl(nextProject.slug)}`;
+  nextLink.textContent = `NEXT PROJECT ↗ ${nextProject.title}`;
+}
+
+export function renderProjectPage() {
+  const slug = new URLSearchParams(window.location.search).get("slug");
+  const project = projects.find((item) => item.slug === slug);
+  if (project) {
+    renderProjectDetail(project);
+    return;
+  }
+
+  const main = document.querySelector(".project-main");
+  const message = createElement("p", "project-description", "找不到这个作品。请从作品目录重新选择。");
+  main.append(message);
+  document.title = "作品未找到 — JADA ELSEWHERE";
+}
