@@ -220,6 +220,20 @@ export function renderPortfolioHome() {
   initializeAboutPhotoParallax();
 }
 
+function appendDetailChars(link, text) {
+  const chars = createElement("span", "project-link-chars");
+  Array.from(text).forEach((character, index) => {
+    if (/\s/.test(character)) {
+      chars.append(document.createTextNode(" "));
+      return;
+    }
+    const char = createElement("span", "link-char", character);
+    char.style.setProperty("--char-index", String(index));
+    chars.append(char);
+  });
+  link.append(chars);
+}
+
 function renderProjectDetail(project) {
   document.body.dataset.project = project.theme;
   document.title = `${project.title} — JADA ELSEWHERE`;
@@ -228,7 +242,17 @@ function renderProjectDetail(project) {
   const footer = document.querySelector(".project-footer");
 
   const back = header.querySelector(".project-back");
-  back.href = `../index.html#${project.id}`;
+  back.href = "../index.html#project-01";
+  back.textContent = "";
+  back.append(createElement("i", "", "←"));
+  appendDetailChars(back, "返回作品集");
+  back.addEventListener("click", () => {
+    try {
+      sessionStorage.setItem("portfolio:returning", "1");
+    } catch {
+      // sessionStorage is unavailable in a restricted preview
+    }
+  });
 
   const copy = createElement("section", "project-copy");
   copy.setAttribute("aria-labelledby", "project-title");
@@ -236,10 +260,31 @@ function renderProjectDetail(project) {
   const title = createElement("h1", "project-title", project.title);
   title.id = "project-title";
   copy.append(title, createElement("span", "project-subtitle", project.detailSubtitle || project.subtitle));
-  copy.append(createElement("p", "project-description", project.description));
+
+  const paragraphs = Array.isArray(project.longDescription) ? project.longDescription : [project.description];
+  paragraphs.forEach((paragraph) => copy.append(createElement("p", "project-description", paragraph)));
+
   const meta = createElement("div", "project-meta");
   [project.code, project.category, project.year].forEach((value) => meta.append(createElement("span", "", value)));
   copy.append(meta);
+
+  const media = createElement("section", "project-media");
+  let stills = null;
+
+  if (Array.isArray(project.stills) && project.stills.length) {
+    stills = createElement("div", "project-stills");
+    project.stills.forEach((still, index) => {
+      const stillFigure = createElement("figure", "project-still");
+      const image = createElement("img", "project-still-image");
+      image.src = `../${still}`;
+      image.alt = `${project.title}关键帧 ${index + 1}`;
+      image.loading = "eager";
+      const stillCaption = createElement("figcaption", "", `FIG. ${String(index + 2).padStart(2, "0")} — FRAME ${String(index + 1).padStart(2, "0")}`);
+      stillFigure.append(image, stillCaption);
+      stills.append(stillFigure);
+    });
+    media.append(stills);
+  }
 
   const figure = createElement("figure", "project-player");
   const video = createElement("video", "project-video");
@@ -252,13 +297,18 @@ function renderProjectDetail(project) {
   const caption = createElement("figcaption");
   caption.append(createElement("span", "", project.figure), createElement("span", "", project.subtitle));
   figure.append(video, caption);
-  main.append(copy, figure);
+  media.append(figure);
+
+  main.append(copy, media);
 
   const currentIndex = projects.indexOf(project);
   const nextProject = projects[(currentIndex + 1) % projects.length];
   const nextLink = footer.querySelector(".project-next");
   nextLink.href = `../${detailUrl(nextProject.slug)}`;
-  nextLink.textContent = `NEXT PROJECT ↗ ${nextProject.title}`;
+  nextLink.textContent = "";
+  appendDetailChars(nextLink, "NEXT PROJECT");
+  nextLink.append(createElement("i", "", "↗"));
+  appendDetailChars(nextLink, nextProject.title);
 }
 
 export function renderProjectPage() {

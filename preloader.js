@@ -26,6 +26,29 @@ let preloaderEntryRequested = false;
 let preloaderStarted = false;
 let preloaderDisposed = false;
 let progressFrame = 0;
+const returningPortfolio = (() => {
+  try {
+    return sessionStorage.getItem("portfolio:returning") === "1";
+  } catch {
+    return false;
+  }
+})();
+
+if (returningPortfolio) {
+  try {
+    sessionStorage.removeItem("portfolio:returning");
+  } catch {
+    // ignore restricted storage
+  }
+}
+
+function scrollToReturnHash() {
+  const hash = window.location.hash;
+  if (!hash) return;
+  const target = document.querySelector(hash);
+  if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+}
+
 
 function waitForPreloader(milliseconds) {
   return new Promise((resolve) => {
@@ -138,6 +161,16 @@ discoverCursor.addEventListener("click", requestPreloaderEnter);
 async function runPreloader() {
   if (preloaderStarted || preloaderDisposed) return;
   preloaderStarted = true;
+
+  if (returningPortfolio) {
+    document.body.classList.remove("is-loading");
+    setPageInert(false);
+    preloaderRoot.remove();
+    window.dispatchEvent(new Event("portfolio:preloader-complete"));
+    window.setTimeout(scrollToReturnHash, 60);
+    return;
+  }
+
   setPageInert(true);
   preloaderRoot.classList.add("is-started");
 

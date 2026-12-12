@@ -11,38 +11,49 @@
 }
 
 body {
-  --ink: #352a28;
-  --muted: #685e59;
+  --ink: #f2e9e3;
+  --muted: #d6c5bf;
+  --line: rgba(237, 228, 217, .18);
   min-height: 100vh;
   margin: 0;
   background: var(--surface);
+  background-image: radial-gradient(rgba(237, 228, 217, .16) .9px, transparent 1px);
+  background-size: 18px 18px;
   color: var(--ink);
   font-family: "Manrope", "Arial", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 body[data-project="covenanter"] {
-  --surface: #e4d1c8;
-  --accent: #713b36;
-  --card: #d0a49a;
+  --surface: #5d3835;
+  --accent: #d3a096;
+  --card: #6b4844;
+  --ink: #f2e7e1;
+  --muted: #d8c3bd;
 }
 
 body[data-project="amusement"] {
-  --surface: #deddd6;
-  --accent: #6e6c63;
-  --card: #c9c6bb;
+  --surface: #49423a;
+  --accent: #cbb99f;
+  --card: #5b5249;
+  --ink: #f1ece2;
+  --muted: #d2c8b8;
 }
 
 body[data-project="cradle-web"] {
-  --surface: #dce4e1;
-  --accent: #478b8c;
-  --card: #c5d6d2;
+  --surface: #394541;
+  --accent: #a9c2b9;
+  --card: #46554f;
+  --ink: #eef2ee;
+  --muted: #c6d2cc;
 }
 
 body[data-project="cradle-installation"] {
-  --surface: #e8d1db;
-  --accent: #9e4f5b;
-  --card: #d8b3bf;
+  --surface: #55363d;
+  --accent: #d2a4ad;
+  --card: #63434b;
+  --ink: #f3e7ea;
+  --muted: #d9c2c8;
 }
 
 a {
@@ -74,7 +85,7 @@ a:focus-visible {
 
 .project-header {
   min-height: 58px;
-  border-bottom: 1px solid rgba(53, 42, 40, .22);
+  border-bottom: 1px solid var(--line);
 }
 
 .project-brand {
@@ -108,6 +119,59 @@ a:focus-visible {
 .project-back {
   color: var(--accent);
   font-size: 9px;
+}
+
+
+.project-back,
+.project-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.project-link-chars {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.project-link-chars .link-char {
+  display: inline-block;
+  transform: translateY(0);
+  transition: transform .28s cubic-bezier(.2, 1, .3, 1), opacity .28s ease;
+}
+
+.project-back:hover .link-char,
+.project-next:hover .link-char,
+.project-back:focus-visible .link-char,
+.project-next:focus-visible .link-char {
+  animation: detail-link-char-rise .36s cubic-bezier(.2, 1, .3, 1) both;
+  animation-delay: calc(var(--char-index, 0) * 35ms);
+}
+
+.project-back i,
+.project-next i {
+  font-style: normal;
+  transition: transform .28s cubic-bezier(.2, 1, .3, 1);
+}
+
+.project-back:hover i,
+.project-next:hover i,
+.project-back:focus-visible i,
+.project-next:focus-visible i {
+  transform: translateX(4px);
+}
+
+@keyframes detail-link-char-rise {
+  0% {
+    transform: translateY(100%);
+    opacity: .25;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .project-main {
@@ -165,9 +229,42 @@ a:focus-visible {
   min-width: 0;
   margin: 0;
   padding: clamp(8px, 1.4vw, 18px);
-  border: 1px solid rgba(53, 42, 40, .22);
+  border: 1px solid var(--line);
   background: var(--card);
-  box-shadow: 0 18px 50px rgba(53, 42, 40, .1);
+  box-shadow: 0 18px 50px rgba(20, 14, 16, .18);
+}
+
+.project-stills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 22px);
+  margin-top: clamp(16px, 2.4vw, 26px);
+}
+
+.project-still {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.project-still-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project-still figcaption {
+  padding: 10px 2px 0;
+  color: var(--muted);
+  font: 8px/1.5 "DM Mono", "Courier New", monospace;
+  letter-spacing: .08em;
+}
+
+.project-description + .project-description {
+  margin-top: 18px;
 }
 
 .project-video {
@@ -193,13 +290,16 @@ a:focus-visible {
 
 .project-footer {
   min-height: 48px;
-  border-top: 1px solid rgba(53, 42, 40, .22);
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .project-footer a {
   color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
 }
 
 @media (max-width: 800px) {
@@ -265,6 +365,17 @@ a:focus-visible {
   }
 }
 
+@media (max-width: 800px) {
+  .project-stills {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-footer a {
+    font-size: 10px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
 
   *,
