@@ -4311,7 +4311,7 @@ button {
 
 .hero {
   --hero-title-duration: 54s;
-  --hero-wash-opacity: .34;
+  --hero-wash-opacity: .78;
   position: relative;
   display: block;
   width: 100%;
