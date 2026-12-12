@@ -395,9 +395,50 @@ function initializeFutureWave() {
   const pointer = { x: 0.5, y: 0.5, strength: 0 };
   let width = 0;
   let height = 0;
-  let frame = 0;
+  let maskCanvas = null;
+  let maskCtx = null;
+  let maskData = null;
+  let maskW = 0;
+  let maskH = 0;
+  let lineCount = 36;
   let lastFrameAt = 0;
   let visible = false;
+  let rafId = null;
+
+  function buildMask() {
+    maskCanvas = document.createElement("canvas");
+    maskW = Math.round(width);
+    maskH = Math.round(height);
+    maskCanvas.width = maskW;
+    maskCanvas.height = maskH;
+    maskCtx = maskCanvas.getContext("2d");
+    if (!maskCtx) return;
+    maskCtx.clearRect(0, 0, maskW, maskH);
+    const fontFamily = '"Overt", "Arial Narrow", "Manrope", sans-serif';
+    const text = "JADA";
+    const usableW = maskW * 0.92;
+    const usableH = maskH * 0.84;
+    let lo = 0, hi = usableH * 1.2, fontSize = usableH * 0.8;
+    for (let i = 0; i < 10; i++) {
+      const testSize = (lo + hi) / 2;
+      maskCtx.font = `400 ${testSize}px ${fontFamily}`;
+      const m = maskCtx.measureText(text);
+      if (m.width > usableW) { hi = testSize; } else { lo = testSize; fontSize = testSize; }
+    }
+    maskCtx.font = `400 ${fontSize}px ${fontFamily}`;
+    maskCtx.textBaseline = "middle";
+    maskCtx.textAlign = "center";
+    maskCtx.fillStyle = "#ffffff";
+    maskCtx.fillText(text, maskW / 2, maskH / 2);
+    maskData = maskCtx.getImageData(0, 0, maskW, maskH);
+  }
+
+  function sampleMask(x, y) {
+    const ix = Math.max(0, Math.min(maskW - 1, Math.floor(x)));
+    const iy = Math.max(0, Math.min(maskH - 1, Math.floor(y)));
+    const idx = (iy * maskW + ix) * 4;
+    return maskData.data[idx + 3] / 255;
+  }
 
   function resize() {
     const bounds = stage.getBoundingClientRect();
@@ -407,47 +448,78 @@ function initializeFutureWave() {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    lineCount = Math.max(20, Math.floor(height / 12));
+    buildMask();
+  }
+
+  function drawLine(line, px, py, pStrength, time) {
+    const baseY = height * (0.08 + (line / (lineCount - 1)) * 0.84);
+    context.beginPath();
+    let started = false;
+    for (let step = 0; step <= Math.floor(width); step += 2) {
+      const x = step;
+      const dx = (x - px) / width;
+      const dy_base = (baseY - py) / height;
+      const dist2d = Math.sqrt(dx * dx + dy_base * dy_base);
+      const influence = Math.exp(-dist2d * dist2d * 18) * pStrength;
+      const wave = reducedMotion ? 0 : Math.sin(x * 0.018 + time * 0.6 + line * 0.35) * 1.6;
+      const wave2 = reducedMotion ? 0 : Math.sin(x * 0.009 + time * 0.35 + line * 0.18) * 0.9;
+      const mouseLift = reducedMotion ? 0 : -Math.exp(-dist2d * dist2d * 14) * 22 * pStrength;
+      const mouseWave = reducedMotion ? 0 : Math.sin(dx * 16 - time * 1.4 + line * 0.22) * 10 * influence;
+      const mouseCrinkle = reducedMotion ? 0 : Math.cos(dx * 12 + time * 1.1 + line * 0.15) * 4 * influence;
+      const sampleY = baseY + wave + wave2 + mouseLift + mouseWave + mouseCrinkle;
+      const maskVal = sampleMask(x, sampleY);
+      if (maskVal > 0.35) {
+        if (!started) { context.moveTo(x, sampleY); started = true; }
+        else context.lineTo(x, sampleY);
+      } else {
+        if (started) { context.stroke(); context.beginPath(); started = false; }
+      }
+    }
+    if (started) context.stroke();
   }
 
   function draw(now) {
-    frame = 0;
+    rafId = null;
     if (!visible || document.hidden) return;
     if (now - lastFrameAt < 32) {
-      frame = requestAnimationFrame(draw);
+      rafId = requestAnimationFrame(draw);
       return;
     }
     lastFrameAt = now;
     context.clearRect(0, 0, width, height);
     const time = reducedMotion ? 0 : now * 0.001;
-    const lineCount = 15;
-    for (let line = 0; line < lineCount; line += 1) {
-      const baseY = height * (0.18 + (line / (lineCount - 1)) * 0.64);
-      context.beginPath();
-      for (let step = 0; step <= 100; step += 1) {
-        const x = (step / 100) * width;
-        const normalizedX = step / 100;
-        const distance = Math.abs(normalizedX - pointer.x);
-        const influence = Math.exp(-distance * distance * 95) * pointer.strength;
-        const oscillation = reducedMotion ? 0 : Math.sin(normalizedX * 13 + time * 0.7 + line * 0.42) * 4;
-        const verticalInfluence = Math.exp(-Math.pow((baseY / height - pointer.y) * 4, 2));
-        const pulse = Math.sin((normalizedX - pointer.x) * 34 - time * 2.2 + line * 0.12) * 22 * influence * verticalInfluence;
-        const y = baseY + oscillation + pulse;
-        if (step === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
-      }
-      context.strokeStyle = `rgba(213, 203, 190, ${0.18 + (line % 4) * 0.035})`;
-      context.lineWidth = line % 5 === 0 ? 1.2 : 0.7;
-      context.stroke();
+    const px = pointer.x * width;
+    const py = pointer.y * height;
+    const pStrength = pointer.strength;
+
+    context.lineCap = "round";
+    for (let line = lineCount - 1; line >= 0; line--) {
+      const normY = line / (lineCount - 1);
+      const depth = 1 - Math.abs(normY - 0.5) * 0.55;
+      const mouseNearPy = Math.max(0, 1 - Math.abs(normY - pointer.y) * 3.2);
+      const highlightBoost = pStrength * mouseNearPy * 0.55;
+      const baseAlpha = 0.06 + normY * 0.18 + depth * 0.18;
+      const highlightAlpha = highlightBoost * (1 - Math.abs(normY - pointer.y) * 1.5);
+      const finalAlpha = Math.min(0.85, baseAlpha + highlightAlpha + 0.12);
+      const brightness = 0.72 + highlightBoost * 0.28;
+      const r = Math.round(213 * brightness + 42 * (1 - brightness));
+      const g = Math.round(203 * brightness + 38 * (1 - brightness));
+      const b = Math.round(190 * brightness + 34 * (1 - brightness));
+      context.strokeStyle = `rgba(${r}, ${g}, ${b}, ${finalAlpha})`;
+      context.lineWidth = 0.6 + normY * 0.4 + highlightBoost * 0.4;
+      drawLine(line, px, py, pStrength, time);
     }
+
+    pointer.strength *= 0.94;
     if (!reducedMotion) {
-      pointer.strength *= 0.985;
-      frame = requestAnimationFrame(draw);
+      rafId = requestAnimationFrame(draw);
     }
   }
 
   function start() {
-    if (!visible || frame || reducedMotion) return;
-    frame = requestAnimationFrame(draw);
+    if (!visible || rafId || reducedMotion) return;
+    rafId = requestAnimationFrame(draw);
   }
 
   resize();
@@ -456,6 +528,7 @@ function initializeFutureWave() {
       visible = entries.some((entry) => entry.isIntersecting);
       if (visible && reducedMotion) draw(performance.now());
       else if (visible) start();
+      else { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
     });
     observer.observe(stage);
   } else {
@@ -471,9 +544,11 @@ function initializeFutureWave() {
     pointer.strength = 1;
     start();
   });
+  stage.addEventListener("pointerleave", () => {
+    pointer.strength = 0;
+  });
   document.addEventListener("visibilitychange", start);
 }
-
 function updateScrollEffects() {
   const dropSection = document.querySelector("#past-drop");
   const dropRect = dropSection.getBoundingClientRect();
