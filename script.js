@@ -303,7 +303,7 @@ siteMusic.addEventListener("error", () => {
 
 console.log("[MUSIC] initialization complete");
 
-const scrambleTimers = new WeakMap();const scrambleTimers = new WeakMap();
+const scrambleTimers = new WeakMap();
 
 function scrambleText(element, text) {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -371,11 +371,10 @@ function mixColors(from, to, progress) {
 }
 
 function sectionBaseColor(section) {
-  const project = projects.find((item) => item.theme === section.dataset.theme);
-  if (project) return project.palette.surface;
   if (section.id === "mission") return aboutSurface;
   if (section.id === "past-drop") return "#352a28";
-  return "#352a28";
+  const project = projects.find((item) => item.theme === section.dataset.theme);
+  return project ? project.palette.surface : "#352a28";
 }
 
 function projectSurfaceAtReadingPosition() {
@@ -664,4 +663,7 @@ document.addEventListener("keydown", (event) => {
     setMenuOpen(false);
   }
 });
+  } catch (error) {
+  console.error("[boot] script failed:", error);
+  }
 }
