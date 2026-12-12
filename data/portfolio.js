@@ -44,6 +44,7 @@ export const projects = [
     code: "G_001",
     figure: "FIG. 01 — COVENANTER",
     video: "assets/videos/project-01.mp4",
+    videoWebm: "assets/videos-webm/project-01.webm",
     poster: "assets/projects/project-01.jpg",
     palette: { surface: "#68413d", accent: "#c58f86", card: "#74504a" }
   },
@@ -72,6 +73,7 @@ export const projects = [
     code: "G_002",
     figure: "FIG. 02 — SELF AMUSEMENT PARK",
     video: "assets/videos/project-02.mp4",
+    videoWebm: "assets/videos-webm/project-02.webm",
     poster: "assets/projects/project-02.jpg",
     palette: { surface: "#51463c", accent: "#c3ad94", card: "#65594d" }
   },
@@ -80,7 +82,7 @@ export const projects = [
     id: "project-03",
     theme: "cradle-web",
     title: "BOUNDLESS CRADLE 01 / WEB",
-    titleParts: ["BOUNDLESS", "CRADLE", "01"],
+    titleParts: ["BOUNDLESS", "CRADLE", "01", "/", "WEB"],
     menuTitle: "BOUNDLESS CRADLE 01 / WEB",
     subtitle: "BOUNDLESS CRADLE 01 / WEB EXPERIENCE",
     description: "作品用可交互的网页和建模呈现一个免于性别与生育社会化的未来社群，这是《无界摇篮》的初版作品。",
@@ -98,6 +100,7 @@ export const projects = [
     code: "G_003",
     figure: "FIG. 03 — BOUNDLESS CRADLE / WEB",
     video: "assets/videos/project-03.mp4",
+    videoWebm: "assets/videos-webm/project-03.webm",
     poster: "assets/projects/project-03.jpg",
     palette: { surface: "#3f4a46", accent: "#a7bbb2", card: "#4b5a55" }
   },
@@ -106,7 +109,7 @@ export const projects = [
     id: "project-04",
     theme: "cradle-installation",
     title: "BOUNDLESS CRADLE 02 / INSTALLATION",
-    titleParts: ["BOUNDLESS", "CRADLE", "02"],
+    titleParts: ["BOUNDLESS", "CRADLE", "02", "/", "INSTALLATION"],
     menuTitle: "BOUNDLESS CRADLE 02 / INSTALLATION",
     includeInDirectory: false,
     subtitle: "BOUNDLESS CRADLE / INSTALLATION FILM",
@@ -128,6 +131,7 @@ export const projects = [
     code: "G_004",
     figure: "FIG. 04 — BOUNDLESS CRADLE",
     video: "assets/videos/project-04.mp4",
+    videoWebm: "assets/videos-webm/project-04.webm",
     poster: "assets/projects/project-04.jpg",
     palette: { surface: "#5d3c43", accent: "#c89ca4", card: "#69484f" }
   }

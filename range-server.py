@@ -2,11 +2,13 @@ import http.server
 import socketserver
 import os
 import urllib.parse
+import sys
 
-ROOT = r"E:\柔LU\互动艺术与科技\CV03"
-PORT = 8765
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 
 os.chdir(ROOT)
+
 
 class RangeRequestHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -57,7 +59,9 @@ class RangeRequestHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(chunk)
                 remaining -= len(chunk)
 
+
 if __name__ == "__main__":
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(("127.0.0.1", PORT), RangeRequestHandler) as server:
+        print(f"Serving {ROOT} on http://127.0.0.1:{PORT}")
         server.serve_forever()

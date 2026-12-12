@@ -3,6 +3,12 @@ import { renderPortfolioHome } from "./components/Portfolio/PortfolioContent.js"
 
 renderPortfolioHome();
 
+document.querySelectorAll(".project-chapter").forEach((section, index) => {
+  const link = section.querySelector(".project-detail-link");
+  const project = projects[index];
+  if (link && project) link.href = `projects/detail.html?slug=${encodeURIComponent(project.slug)}`;
+});
+
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealObserver = "IntersectionObserver" in window
   ? new IntersectionObserver((entries) => {

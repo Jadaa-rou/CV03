@@ -40,11 +40,13 @@ class DiscoverCursor extends HTMLElement {
     this.applyConfiguration();
     this.setLoadingProgress(0);
     this.addEventListener("keydown", this.handleKeyDown);
+    this.addEventListener("click", this.handleClick);
   }
 
   disconnectedCallback() {
     this.deactivate();
     this.removeEventListener("keydown", this.handleKeyDown);
+    this.removeEventListener("click", this.handleClick);
   }
 
   attributeChangedCallback() {
@@ -257,6 +259,12 @@ class DiscoverCursor extends HTMLElement {
   renderPosition() {
     this.style.setProperty("--discover-x", `${this.currentX.toFixed(2)}px`);
     this.style.setProperty("--discover-y", `${this.currentY.toFixed(2)}px`);
+  }
+
+  handleClick(event) {
+    if (!this.isActive) return;
+    event.preventDefault();
+    this.dispatchEvent(new CustomEvent("discover-activate", { bubbles: true }));
   }
 
   handleKeyDown(event) {

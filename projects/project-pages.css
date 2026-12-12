@@ -189,12 +189,19 @@ a:focus-visible {
   font-size: 9px;
 }
 
+.project-title-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .project-title {
-  max-width: 700px;
+  max-width: 100%;
   margin: 0;
-  font: 400 clamp(36px, 5.2vw, 78px)/.92 "Overt", "Arial Narrow", "Manrope", sans-serif;
-  letter-spacing: -.075em;
-  overflow-wrap: anywhere;
+  font: 400 clamp(30px, 3.4vw, 52px)/1.02 "Overt", "Arial Narrow", "Manrope", sans-serif;
+  letter-spacing: -.06em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .project-subtitle {

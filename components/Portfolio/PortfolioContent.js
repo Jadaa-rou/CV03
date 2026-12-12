@@ -155,6 +155,7 @@ function createProjectSection(project, index) {
   copy.append(createElement("span", "project-chapter-code", `${project.code} / ${project.year}`));
   copy.append(createElement("p", "project-chapter-placeholder", project.description));
   const link = createElement("a", "project-detail-link");
+  link.href = `projects/detail.html?slug=${encodeURIComponent(project.slug)}`;
   const linkText = createElement("span", "project-detail-link-text");
   Array.from("进入作品详情").forEach((character) => linkText.append(createElement("span", "link-char", character)));
   link.append(linkText, createElement("i", "", "↗"));
@@ -202,6 +203,11 @@ export function renderPortfolioHome() {
   renderAboutDirectory();
   renderBiography();
   renderProjectChapters();
+  document.querySelectorAll(".project-chapter").forEach((section, index) => {
+    const link = section.querySelector(".project-detail-link");
+    const project = projects[index];
+    if (link && project) link.href = `projects/detail.html?slug=${encodeURIComponent(project.slug)}`;
+  });
   updateSectionCounters();
 
   const aboutName = document.querySelector(".mission-intro h2");
@@ -257,8 +263,12 @@ function renderProjectDetail(project) {
   const copy = createElement("section", "project-copy");
   copy.setAttribute("aria-labelledby", "project-title");
   copy.append(createElement("p", "project-eyebrow", `PROJECT ${project.code.slice(-2)} / ${project.subtitle}`));
-  const title = createElement("h1", "project-title", project.title);
+  const title = createElement("h1", "project-title");
   title.id = "project-title";
+  (project.titleParts || [project.title]).forEach((part, partIndex) => {
+    if (partIndex) title.append(" ");
+    title.append(createElement("span", "project-title-word", part));
+  });
   copy.append(title, createElement("span", "project-subtitle", project.detailSubtitle || project.subtitle));
 
   const paragraphs = Array.isArray(project.longDescription) ? project.longDescription : [project.description];
@@ -288,12 +298,21 @@ function renderProjectDetail(project) {
 
   const figure = createElement("figure", "project-player");
   const video = createElement("video", "project-video");
-  video.src = `../${project.video}`;
-  video.poster = `../${project.poster}`;
   video.controls = true;
   video.playsInline = true;
-  video.preload = "metadata";
+  video.preload = "auto";
   video.setAttribute("aria-label", `${project.title}作品视频`);
+  const mp4Source = createElement("source");
+  mp4Source.src = `../${project.video}`;
+  mp4Source.type = "video/mp4";
+  video.append(mp4Source);
+  if (project.videoWebm) {
+    const webmSource = createElement("source");
+    webmSource.src = `../${project.videoWebm}`;
+    webmSource.type = "video/webm";
+    video.append(webmSource);
+  }
+  video.poster = `../${project.poster}`;
   const caption = createElement("figcaption");
   caption.append(createElement("span", "", project.figure), createElement("span", "", project.subtitle));
   figure.append(video, caption);
