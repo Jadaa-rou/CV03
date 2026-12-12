@@ -6,26 +6,16 @@ export const profile = {
   identity: "DIGITAL MEDIA ART — ART & TECHNOLOGY",
   biography: [
     {
-      label: "OBSERVE",
-      title: "从好奇开始。",
-      body: "我喜欢追问熟悉事物背后的陌生一面。一个问题、一束光，或一种尚未命名的情绪，都可能成为创作的起点。"
-    },
-    {
       label: "IMAGINE",
       title: "我从理所当然之处开始",
       body: "数字媒体艺术家，以数字影像、3D建模与动画为主要媒介，围绕身体、自我意识、性别与生育等议题展开创作。"
-    },
-    {
-      label: "CONNECT",
-      title: "为连接留白。",
-      body: "好的数字体验不是更多，而是恰到好处。期待与愿意一起探索未知的人，创造一点新的可能。"
     }
   ],
   archive: [
     { title: "SELF AMUSEMENT PARK", year: "2025", slug: "self-amusement-park" },
     { title: "COVENANTER / 契", year: "2025", slug: "covenanter" },
     { title: "BOUNDLESS CRADLE / 无界摇篮", year: "2025", slug: "boundless-cradle-web" },
-    { title: "BOUNDLESS CRADLE / 无界摇篮", year: "2026", slug: null }
+    { title: "BOUNDLESS CRADLE / 无界摇篮", year: "2026", slug: "boundless-cradle-installation" }
   ]
 };
 
@@ -56,7 +46,7 @@ export const projects = [
     titleParts: ["SELF", "AMUSEMENT", "PARK"],
     menuTitle: "SELF AMUSEMENT PARK",
     subtitle: "TOUCHDESIGNER × PREMIERE",
-    description: "以镜面、灰度景观与暖色道具构成的实验影像，在现实场景与个人观看之间搭建一座游乐场。",
+    description: "人的自我意识始于第一次在镜中认出自己。我的作品借拉康的镜像阶段，把自我意识的完善和精神自我的观察做成可视化。",
     detailSubtitle: "A PLAYGROUND BETWEEN IMAGE AND SELF",
     category: "EXPERIMENTAL FILM",
     year: "2025",
@@ -74,7 +64,7 @@ export const projects = [
     titleParts: ["BOUNDLESS", "CRADLE", "01"],
     menuTitle: "BOUNDLESS CRADLE 01 / WEB",
     subtitle: "BOUNDLESS CRADLE 01 / WEB EXPERIENCE",
-    description: "《无界摇篮》的网页体验演示，以轻雾般的界面、细线结构与冷青色调呈现作品的数字空间。",
+    description: "作品用可交互的网页和建模呈现一个免于性别与生育社会化的未来社群，这是《无界摇篮》的初版作品。",
     detailSubtitle: "AN INTERACTIVE DIGITAL SPACE",
     category: "WEB EXPERIENCE",
     year: "2025",
@@ -93,7 +83,7 @@ export const projects = [
     menuTitle: "BOUNDLESS CRADLE 02 / INSTALLATION",
     includeInDirectory: false,
     subtitle: "BOUNDLESS CRADLE / INSTALLATION FILM",
-    description: "《无界摇篮》空间影像，以红色管状结构环绕身体，营造包裹、漂浮而带有亲密感的装置空间。",
+    description: "这是《无界摇篮》的二代最终作品。影像用3D建模构建与呈现这个去性别化的未来社区。",
     detailSubtitle: "AN INSTALLATION FILM",
     category: "INSTALLATION FILM",
     year: "2025",

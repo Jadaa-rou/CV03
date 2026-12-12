@@ -65,7 +65,8 @@ function renderBiography() {
     frame.append(createElement("span", "frame-index", `${String(index + 1).padStart(3, "0")} / ${item.label}`));
     const heading = createElement("h3");
     heading.dataset.typewriter = "";
-    heading.append(item.title.slice(0, -1), createElement("span", "", item.title.slice(-1)));
+    const headingChars = Array.from(item.title);
+    headingChars.forEach((character) => heading.append(createElement("span", "", character)));
     const paragraph = createElement("p", "", item.body);
     paragraph.dataset.scrollReveal = "";
     frame.append(heading, paragraph);
@@ -154,8 +155,9 @@ function createProjectSection(project, index) {
   copy.append(createElement("span", "project-chapter-code", `${project.code} / ${project.year}`));
   copy.append(createElement("p", "project-chapter-placeholder", project.description));
   const link = createElement("a", "project-detail-link");
-  link.href = detailUrl(project.slug);
-  link.append(createElement("span", "", "进入作品详情"), createElement("i", "", "↗"));
+  const linkText = createElement("span", "project-detail-link-text");
+  Array.from("进入作品详情").forEach((character) => linkText.append(createElement("span", "link-char", character)));
+  link.append(linkText, createElement("i", "", "↗"));
   copy.append(link);
 
   const figure = createElement("figure", "project-chapter-player");
@@ -190,7 +192,7 @@ function updateSectionCounters() {
   const fieldNotesMenuNumber = document.querySelector('[href="#past-drop"] .menu-number i');
 
   if (indicatorCount) indicatorCount.textContent = `00 — ${total}`;
-  if (fieldNotesEyebrow) fieldNotesEyebrow.textContent = `${total} / FIELD NOTES`;
+  if (fieldNotesEyebrow) fieldNotesEyebrow.textContent = `${total} / OTHER ARTWORKS`;
   if (fieldNotesFooter) fieldNotesFooter.textContent = `${total} / ${total} — STILL IN PROGRESS`;
   if (fieldNotesMenuNumber) fieldNotesMenuNumber.textContent = total;
 }

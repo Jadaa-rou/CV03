@@ -116,19 +116,6 @@ window.addEventListener("portfolio:preloader-complete", setupScrollReveals, { on
 const menu = document.querySelector("#site-menu");
 const menuToggle = document.querySelector(".menu-toggle");
 const menuClose = document.querySelector(".menu-close");
-const menuPreview = document.querySelector(".menu-preview");
-const menuPreviewCaption = document.querySelector("#menu-preview-caption");
-const previewCaptions = {
-  home: "AN OPEN SPACE\nFOR NEW IDEAS",
-  work: "SELECTED WORK\nFORM / COLOR / CODE",
-  about: "A LITTLE ABOUT ME\nDESIGN × TECHNOLOGY",
-  contact: "LET'S MAKE SOMETHING\nTHAT MATTERS"
-};
-
-function setMenuPreview(name) {
-  menuPreview.dataset.preview = name;
-  menuPreviewCaption.textContent = previewCaptions[name] || previewCaptions.home;
-}
 
 function setMenuOpen(open) {
   menu.classList.toggle("is-open", open);
@@ -136,7 +123,7 @@ function setMenuOpen(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.querySelector(".menu-label").textContent = open ? "CLOSE" : "MENU";
   document.body.classList.toggle("menu-open", open);
-  if (!open) setMenuPreview("home");
+
 }
 
 menuToggle.addEventListener("click", () => {
@@ -145,8 +132,8 @@ menuToggle.addEventListener("click", () => {
 menuClose.addEventListener("click", () => setMenuOpen(false));
 menu.querySelectorAll(".menu-link").forEach((link) => {
   link.addEventListener("click", () => setMenuOpen(false));
-  link.addEventListener("mouseenter", () => setMenuPreview(link.dataset.preview));
-  link.addEventListener("focus", () => setMenuPreview(link.dataset.preview));
+
+
 });
 
 const soundToggle = document.querySelector(".sound-toggle");
@@ -553,7 +540,7 @@ function updateScrollEffects() {
   const dropSection = document.querySelector("#past-drop");
   const dropRect = dropSection.getBoundingClientRect();
   const availableTravel = Math.max(0, dropTrack.scrollWidth - dropSection.clientWidth);
-  const progress = Math.max(0, Math.min(1, (window.innerHeight - dropRect.top) / (window.innerHeight + dropRect.height)));
+  const progress = Math.max(0, Math.min(1, (window.innerHeight - dropRect.top) / (dropRect.height + window.innerHeight)));
   dropTrack.style.transform = `translate3d(${-availableTravel * progress}px, 0, 0)`;
 
   const missionRect = missionSection.getBoundingClientRect();

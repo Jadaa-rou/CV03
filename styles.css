@@ -118,9 +118,9 @@ button {
 }
 
 .brand-mark,
-.footer-brand {
-  font-size: 30px;
-  font-weight: 700;
+.footer-brand,
+.project-brand-mark {
+  font: 400 30px "Overt", "Arial Narrow", "Manrope", sans-serif;
   letter-spacing: -.09em;
 }
 
@@ -1736,6 +1736,20 @@ button {
   transform: rotate(20deg) scale(1.09)
 }
 
+.drop-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transform: scale(1);
+  transition: transform .55s cubic-bezier(.2, 1, .3, 1);
+}
+
+.drop-item:hover .drop-art {
+  transform: scale(1.06);
+}
 .drop-stamp {
   position: absolute;
   top: 10%;
@@ -2125,16 +2139,14 @@ button {
 }
 
 .bottom-header a:hover {
-  color: var(--paper);
+  color: var(--pink);
 }
 
 .future-title {
   margin: 54px 0 8px;
   text-align: center;
-  font-size: clamp(46px, 8.2vw, 132px);
-  line-height: .82;
+  font: 400 clamp(46px, 8.2vw, 132px)/.82 "Overt", "Arial Narrow", "Manrope", sans-serif;
   letter-spacing: -.085em;
-  font-weight: 600;
   color: var(--section-foreground, var(--paper));
 }
 
@@ -2202,23 +2214,40 @@ button {
 }
 
 .future-credits .contact-button {
-  min-width: 155px;
+  min-width: 230px;
   justify-content: space-between;
-  gap: 15px;
+  gap: 18px;
   margin: 0;
-  padding: 17px 18px;
-  border: 0;
-  background: var(--red);
+  padding: 22px 22px;
+  border: 1px solid rgba(237, 228, 217, .24);
+  background: transparent;
   color: var(--paper);
-  font: 9px var(--mono);
+  font: 10px var(--mono);
   letter-spacing: .08em;
-  transition: background .25s, transform .25s;
+  transition: background .25s, transform .25s, border-color .25s;
 }
 
 .future-credits .contact-button:hover {
-  background: var(--red-bright);
+  background: transparent;
+  border-color: var(--pink);
   transform: translateY(-3px);
 }
+
+.future-credits .contact-button span,
+.future-credits .contact-button i {
+  display: inline-block;
+  transition: color .25s, transform .25s;
+}
+
+.future-credits .contact-button:hover span,
+.future-credits .contact-button:hover i {
+  color: var(--pink);
+}
+
+.future-credits .contact-button:hover i {
+  transform: translate(5px, -4px);
+}
+
 
 .future-credits .contact-button i {
   color: var(--paper);
@@ -2238,7 +2267,7 @@ button {
 }
 
 .contact .footer-links a:hover {
-  color: var(--section-foreground, var(--paper));
+  color: var(--pink);
 }
 
 .mission .mission-top,
@@ -2316,7 +2345,7 @@ button {
 
 .menu-body {
   display: grid;
-  grid-template-columns: 1.3fr .7fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 8%
 }
@@ -2334,7 +2363,7 @@ button {
   gap: 15px;
   padding: 9px 0;
   border-bottom: 1px solid #393435;
-  font-size: clamp(30px, 5vw, 68px);
+  font-size: clamp(22px, 3.2vw, 38px);
   font-weight: 500;
   letter-spacing: -.06em;
   transition: color .25s
@@ -3342,7 +3371,7 @@ button {
   }
 
   .future-credits .contact-button {
-    min-width: 135px;
+    min-width: 170px;
     padding: 15px 13px;
     font-size: 8px;
   }
@@ -3404,7 +3433,7 @@ button {
   }
 
   .future-credits .contact-button {
-    grid-column: 1/-1;
+    min-width: 170px;
     grid-row: 2;
     justify-self: center;
     min-width: 170px;
@@ -3524,7 +3553,7 @@ button {
 }
 
 .round-link:hover i {
-  background: var(--red);
+  background: transparent;
   color: var(--paper);
 }
 
@@ -3552,7 +3581,7 @@ button {
 }
 
 .collections::before {
-  background: var(--red);
+  background: transparent;
 }
 
 .collections .section-heading>.eyebrow,
@@ -3769,7 +3798,7 @@ button {
 
 .gallery-switch[aria-pressed="true"] .switch-knob i,
 .switch-knob i {
-  background: var(--red);
+  background: transparent;
 }
 
 .switch-knob {
@@ -4222,9 +4251,50 @@ button {
   padding: 14px 0 10px;
   border-bottom: 1px solid var(--project-accent);
   color: var(--project-accent);
-  font: 10px var(--mono);
+  font: 600 10px var(--mono);
   letter-spacing: .08em;
   transition: color .25s, border-color .25s;
+}
+
+.project-detail-link-text {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.link-char {
+  display: inline-block;
+  transform: translateY(0);
+  transition: transform .28s cubic-bezier(.2, 1, .3, 1), opacity .28s ease;
+}
+
+.project-detail-link:hover .link-char {
+  animation: detail-char-rise .36s cubic-bezier(.2, 1, .3, 1) both;
+}
+
+.project-detail-link:hover .link-char:nth-child(2) { animation-delay: .035s; }
+.project-detail-link:hover .link-char:nth-child(3) { animation-delay: .07s; }
+.project-detail-link:hover .link-char:nth-child(4) { animation-delay: .105s; }
+.project-detail-link:hover .link-char:nth-child(5) { animation-delay: .14s; }
+.project-detail-link:hover .link-char:nth-child(6) { animation-delay: .175s; }
+
+.project-detail-link i {
+  font: 16px var(--sans);
+  font-style: normal;
+  transition: transform .25s;
+}
+
+.project-detail-link:hover i {
+  transform: translate(3px, -3px);
+}
+
+.project-detail-link:focus-visible {
+  outline: 2px solid var(--project-accent);
+  outline-offset: 5px;
+}
+
+@keyframes detail-char-rise {
+  0% { transform: translateY(100%); opacity: .25; }
+  100% { transform: translateY(0); opacity: 1; }
 }
 
 .project-detail-link i {
@@ -5200,3 +5270,54 @@ button {
     animation: none;
   }
 }
+
+}
+
+.hero-scroll-text {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.hero-scroll-char {
+  display: inline-block;
+  transform: translateY(0);
+  transition: transform .28s cubic-bezier(.2, 1, .3, 1), opacity .28s ease;
+}
+
+.hero-scroll:hover .hero-scroll-char,
+.hero-scroll:focus-visible .hero-scroll-char {
+  animation: detail-char-rise .36s cubic-bezier(.2, 1, .3, 1) both;
+}
+
+.hero-scroll:hover .hero-scroll-char:nth-child(2),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(2) { animation-delay: .035s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(3),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(3) { animation-delay: .07s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(4),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(4) { animation-delay: .105s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(5),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(5) { animation-delay: .14s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(6),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(6) { animation-delay: .175s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(7),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(7) { animation-delay: .21s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(8),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(8) { animation-delay: .245s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(9),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(9) { animation-delay: .28s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(10),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(10) { animation-delay: .315s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(11),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(11) { animation-delay: .35s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(12),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(12) { animation-delay: .385s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(13),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(13) { animation-delay: .42s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(14),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(14) { animation-delay: .455s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(15),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(15) { animation-delay: .49s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(16),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(16) { animation-delay: .525s; }
+.hero-scroll:hover .hero-scroll-char:nth-child(17),
+.hero-scroll:focus-visible .hero-scroll-char:nth-child(17) { animation-delay: .56s; }
