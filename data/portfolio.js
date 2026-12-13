@@ -127,7 +127,7 @@ export const projects = [
     ],
     detailSubtitle: "AN INSTALLATION FILM",
     category: "INSTALLATION FILM",
-    year: "2025",
+    year: "2026",
     code: "G_004",
     figure: "FIG. 04 — BOUNDLESS CRADLE",
     video: "assets/videos/project-04.mp4",
